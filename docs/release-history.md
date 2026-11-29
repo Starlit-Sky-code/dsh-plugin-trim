@@ -42,8 +42,9 @@ git push origin v0.5.3
 
 ## 关于 0.5.10
 
-0.5.10 曾作为合并发布的版本号，但 npm registry 预留了该版本号（首次发布返回 409），
-版本从未上线；实际发布为 0.5.11。仓库里没有 0.5.10 的 tag。
+0.5.10 曾作为合并发布的版本号，但发布时 npm registry 反复返回 409（“previously
+published / previously staged”）。该版本号后来在 registry 里出现（01:24 短暂发布，无对应
+release），随后以 0.5.11 重新发布；仓库里没有 0.5.10 的 tag。安装请用 latest（0.5.11）。
 
 ## 保留的 tag
 

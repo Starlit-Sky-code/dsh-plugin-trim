@@ -31,7 +31,8 @@
   <https://github.com/Starlit-Sky-code/dsh-plugin-recipe>（冻结在 0.3.11，仅安全/兼容修复）；
   主仓删除该包，release 工作流只发布 `dsh-plugin-trim`。
 - 发布历史：`v0.3.1`–`v0.5.9` 的 tag 与 Release 合并为一次 `v0.5.11` 发布
-  （0.5.10 被 npm registry 预留、未上线，故跳号）；
+  （0.5.10 发布时 registry 反复返回 409，后以 0.5.11 重发；0.5.10 在 npm 上留有
+  无 release 对应的空壳版本，安装请用 latest）；
   tag→commit 映射见 [`docs/release-history.md`](../docs/release-history.md)。
 - 防回归：`scripts/verify-naming.mjs` 已接入 `pnpm verify`，旧仓库名残留会让 CI 失败；
   release 工作流新增 tag 与包版本一致性检查。

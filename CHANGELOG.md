@@ -5,8 +5,8 @@ All notable changes to this repository are documented here. Versions follow
 
 ## [0.5.11] - 2026-11-29
 
-> 0.5.10 曾计划作为本次发布号，但 npm registry 预留了该版本号（首次发布返回 409
-> “previously published”），因此实际发布为 0.5.11；npm 上不存在 0.5.10。
+> 0.5.10 曾被 npm registry 预留并短暂发布（发布过程反复返回 409），随后以 0.5.11 重新发布；
+> `latest` 指向 0.5.11。普通用户无需关心 0.5.10，安装省略版本号即取 0.5.11。
 
 ### Changed
 
