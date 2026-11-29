@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-trim-workspace",
-  "version": "0.5.10",
+  "version": "0.5.11",
   "private": true,
   "type": "module",
   "description": "dsh-plugin-trim: audit DSH plugin token cost and compatibility, then apply a reversible trim plan",

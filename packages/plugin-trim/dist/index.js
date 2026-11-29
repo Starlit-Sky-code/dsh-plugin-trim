@@ -5354,7 +5354,7 @@ function withLock(fn) {
 // src/api.ts
 const API_PREFIX = "/api/dsh-experience-optimizer";
 const CLIENT_HEADER = "x-dsh-trim-client";
-const CURRENT_VERSION = "0.5.10";
+const CURRENT_VERSION = "0.5.11";
 let resolvedVersion;
 /** Read the installed package version; fall back to the bundled constant. */
 function installedVersion() {

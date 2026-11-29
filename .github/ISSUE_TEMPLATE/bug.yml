@@ -12,7 +12,7 @@ body:
     attributes:
       label: 版本
       description: DSH 版本、dsh-plugin-trim 版本、操作系统
-      placeholder: "DSH 0.2.2-rc.1 · dsh-plugin-trim 0.5.10 · macOS 15.1 / Windows 11 / Ubuntu 24.04"
+      placeholder: "DSH 0.2.2-rc.1 · dsh-plugin-trim 0.5.11 · macOS 15.1 / Windows 11 / Ubuntu 24.04"
     validations:
       required: true
   - type: dropdown

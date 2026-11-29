@@ -32,7 +32,7 @@ import type { TaskTag } from 'dsh-shared-meta'
 
 const API_PREFIX = '/api/dsh-experience-optimizer'
 const CLIENT_HEADER = 'x-dsh-trim-client'
-const CURRENT_VERSION = '0.5.10'
+const CURRENT_VERSION = '0.5.11'
 let resolvedVersion: string | undefined
 
 /** Read the installed package version; fall back to the bundled constant. */

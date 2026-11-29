@@ -86,7 +86,7 @@ https://raw.githubusercontent.com/Starlit-Sky-code/dsh-plugin-trim/main/assets/w
 **版本 / 许可证 / 兼容性**
 
 ```text
-版本：0.5.10
+版本：0.5.11
 许可证：AGPL-3.0
 DSH：>=0.2.2-rc.1 <0.3.0
 Node：>=20
@@ -98,10 +98,10 @@ Node：>=20
 > 只在维护者回复、或再次确认扫描失败时发一次；不要重复刷 issue。
 
 ```text
-0.5.10 起根 package.json 已声明别名 bundle，方便按根清单扫描：
+0.5.11 起根 package.json 已声明别名 bundle，方便按根清单扫描：
 
 - dsh.bundle.patch: ./packages/plugin-trim/cordis.patch.yml（files 已包含该 patch）
-- dependencies: { "dsh-plugin-trim": "^0.5.10" }
+- dependencies: { "dsh-plugin-trim": "^0.5.11" }
 
 本地临时 profile 验证（dsh 0.2.2-rc.1）：
   dsh plugin add <repo>/packages/plugin-trim

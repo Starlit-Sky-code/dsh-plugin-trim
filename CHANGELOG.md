@@ -3,7 +3,10 @@
 All notable changes to this repository are documented here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [0.5.10] - 2026-11-29
+## [0.5.11] - 2026-11-29
+
+> 0.5.10 曾计划作为本次发布号，但 npm registry 预留了该版本号（首次发布返回 409
+> “previously published”），因此实际发布为 0.5.11；npm 上不存在 0.5.10。
 
 ### Changed
 
@@ -13,7 +16,7 @@ All notable changes to this repository are documented here. Versions follow
 - 工作流蓝图 `dsh-plugin-recipe` 拆到独立仓库
   <https://github.com/Starlit-Sky-code/dsh-plugin-recipe>（冻结在 0.3.11）；主仓不再构建、
   不再发布该包。
-- 发布历史合并：`v0.3.1`–`v0.5.9` 的 20 个 tag 与 Release 合并为本次 `v0.5.10`；
+- 发布历史合并：`v0.3.1`–`v0.5.9` 的 20 个 tag 与 Release 合并为本次 `v0.5.11`；
   映射表见 [`docs/release-history.md`](docs/release-history.md)，npm 旧版本仍可安装。
 
 ### Added

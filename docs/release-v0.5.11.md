@@ -1,9 +1,14 @@
-# v0.5.10 — 统一为 dsh-plugin-trim，拆出 recipe，合并 0.3.1–0.5.9
+# v0.5.11 — 统一为 dsh-plugin-trim，拆出 recipe，合并 0.3.1–0.5.9
 
 这是 2026-11-20 至 11-22 之间 20 个碎版本的合并发布。仓库在 20 天里发了 28 个版本，
 碎版本曲线会把“维护活跃”读成“发布失控”，因此把 `v0.3.1`–`v0.5.9` 的 tag 与 Release
-合并为一次 `v0.5.10`；npm 上这些旧版本仍然存在且可安装，映射表见
+合并为一次 `v0.5.11`；npm 上这些旧版本仍然存在且可安装，映射表见
 [`docs/release-history.md`](https://github.com/Starlit-Sky-code/dsh-plugin-trim/blob/main/docs/release-history.md)。
+
+## 为什么是 0.5.11
+
+原本计划发布 0.5.10，但 npm registry 预留了该版本号（发布返回 409，且版本未上线），
+因此本次实际发布为 0.5.11；npm 上不存在 0.5.10，安装 latest 即可。
 
 ## 安装
 

@@ -24,10 +24,10 @@ describe('background update', () => {
         }
       },
     } as never
-    const result = await applyUpdate(ctx, { confirm: true, version: '0.5.10' }) as Record<string, unknown>
-    expect(calls).toEqual([['dsh-plugin-trim', '0.5.10']])
+    const result = await applyUpdate(ctx, { confirm: true, version: '0.5.11' }) as Record<string, unknown>
+    expect(calls).toEqual([['dsh-plugin-trim', '0.5.11']])
     expect(result.restartRequired).toBe(true)
-    await expect(applyUpdate(ctx, { version: '0.5.10' })).rejects.toThrow('confirm must be true')
+    await expect(applyUpdate(ctx, { version: '0.5.11' })).rejects.toThrow('confirm must be true')
     await expect(applyUpdate(ctx, { confirm: true, version: 'latest' })).rejects.toThrow('invalid version')
   })
 })
