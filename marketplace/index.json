@@ -50,11 +50,11 @@
         "en": "Scan plugin context cost, detect plugin/plugin, plugin/runtime, and profile/workspace conflicts, then apply low-risk reversible trimming only after confirmation.",
         "zh": "扫描插件上下文成本，检测插件↔插件、插件↔DSH、Profile/工作区冲突；只在用户确认后应用低风险、可回滚的精简项。"
       },
-      "icon": "https://raw.githubusercontent.com/Starlit-Sky-code/dsh-experience-optimizer/main/packages/plugin-trim/icon.png",
+      "icon": "https://raw.githubusercontent.com/Starlit-Sky-code/dsh-plugin-trim/main/packages/plugin-trim/icon.png",
       "author": "Starlit-Sky-code",
-      "homepage": "https://github.com/Starlit-Sky-code/dsh-experience-optimizer/tree/main/packages/plugin-trim#readme",
+      "homepage": "https://github.com/Starlit-Sky-code/dsh-plugin-trim/tree/main/packages/plugin-trim#readme",
       "repository": {
-        "url": "https://github.com/Starlit-Sky-code/dsh-experience-optimizer",
+        "url": "https://github.com/Starlit-Sky-code/dsh-plugin-trim",
         "directory": "packages/plugin-trim"
       },
       "metadata": {
@@ -76,7 +76,7 @@
       "versions": [
         {
           "version": "0.5.9",
-          "publishTimestamp": 1795325562,
+          "publishTimestamp": 1795914792,
           "source": {
             "type": "npm"
           },

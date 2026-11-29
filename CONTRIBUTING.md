@@ -27,7 +27,6 @@ pnpm verify
 ```text
 packages/shared-meta/   private types, storage, audit, text helpers (bundled)
 packages/plugin-trim/   diet + compatibility host plugin
-packages/plugin-recipe/ workflow blueprint host plugin
 scripts/                packaging, profile smoke, market index, promo assets
 marketplace/            DSH format-1 index and submission packet
 assets/                 promotional images

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Shared types, local storage, audit, and text helpers for dsh-experience-optimizer",
+  "description": "Shared types, local storage, audit, and text helpers for dsh-plugin-trim",
   "license": "AGPL-3.0-only",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

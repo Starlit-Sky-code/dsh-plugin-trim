@@ -27,11 +27,11 @@ window.__ModuleLoader__.load({
     const ONBOARDING_KEY = 'dsh-experience-optimizer.onboarding.v2'
     const MAIN_GUIDE_KEY = 'dsh-experience-optimizer.main-guide.v2'
     const ABOUT_LINKS = {
-      repo: 'https://github.com/Starlit-Sky-code/dsh-experience-optimizer',
+      repo: 'https://github.com/Starlit-Sky-code/dsh-plugin-trim',
       npmTrim: 'https://www.npmjs.com/package/dsh-plugin-trim',
-            releases: 'https://github.com/Starlit-Sky-code/dsh-experience-optimizer/releases',
-      issues: 'https://github.com/Starlit-Sky-code/dsh-experience-optimizer/issues',
-      homepage: 'https://github.com/Starlit-Sky-code/dsh-experience-optimizer',
+            releases: 'https://github.com/Starlit-Sky-code/dsh-plugin-trim/releases',
+      issues: 'https://github.com/Starlit-Sky-code/dsh-plugin-trim/issues',
+      homepage: 'https://github.com/Starlit-Sky-code/dsh-plugin-trim',
       qqGroup: '1134419871',
       qqLink: '',
       donate: [],
@@ -1307,7 +1307,7 @@ window.__ModuleLoader__.load({
             ),
           ),
         ),
-        h('text', { x: '64', y: '286', fill: '#7f93b0', fontFamily: 'ui-monospace, monospace', fontSize: '11', letterSpacing: '1.2' }, 'github.com/Starlit-Sky-code/dsh-experience-optimizer'),
+        h('text', { x: '64', y: '286', fill: '#7f93b0', fontFamily: 'ui-monospace, monospace', fontSize: '11', letterSpacing: '1.2' }, 'github.com/Starlit-Sky-code/dsh-plugin-trim'),
       )
     }
 
@@ -2519,7 +2519,7 @@ window.__ModuleLoader__.load({
                 : null,
             h('div', { className: 'eo-inline', style: { marginTop: '10px' } },
               h(Button, { variant: 'accent', onClick: () => void checkUpdate(), disabled: updateBusy || updateApplying }, updateBusy ? tr('检查中…', 'Checking…') : tr('检查更新', 'Check for updates')),
-              h('a', { className: 'eo-btn eo-btn-ghost', href: 'https://github.com/Starlit-Sky-code/dsh-experience-optimizer/issues/new/choose', target: '_blank', rel: 'noreferrer' }, tr('新建 Issue', 'New issue')),
+              h('a', { className: 'eo-btn eo-btn-ghost', href: 'https://github.com/Starlit-Sky-code/dsh-plugin-trim/issues/new/choose', target: '_blank', rel: 'noreferrer' }, tr('新建 Issue', 'New issue')),
               h('a', { className: 'eo-btn eo-btn-ghost', href: ABOUT_LINKS.issues, target: '_blank', rel: 'noreferrer' }, tr('问题列表', 'Issues')),
             ),
           ),

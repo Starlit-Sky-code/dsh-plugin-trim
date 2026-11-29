@@ -114,7 +114,7 @@ dsh-plugin-trim 是给装了很多 DSH 插件的开发者的一套“体检”�
 - 默认只建议，网页里点应用就是你的确认，Agent 工具路径默认还需宿主审批（confirm 只是提案标记，allowed-once 才是授权）；应用前写快照，支持回滚。核心、preset、用户锁定项永不改动。
 - 分析只读、不联网、不执行 !!js、不修改第三方插件源码；版本豁免和插件升级只报告，不自动执行。
 
-token 成本按字符估算，不是账单金额。54% 是示例降幅，不是关闭目标。dsh-plugin-recipe（工作流配方）已自 2026-11-22 起暂时废弃：不再新增功能，仅保留现有安装的生成/校验/导出能力；DSH 原生 workflow / dsh-tool-workflow 已覆盖执行层。
+token 成本按字符估算，不是账单金额。54% 是示例降幅，不是关闭目标。dsh-plugin-recipe（工作流配方）已自 2026-11-22 起冻结并迁到独立仓库：不再新增功能，仅保留现有安装的生成/校验/导出能力；DSH 原生 workflow / dsh-tool-workflow 已覆盖执行层。
 ```
 
 **安装命令**
@@ -137,13 +137,13 @@ npm i dsh-plugin-trim
 
 ```text
 控制台总览：
-https://raw.githubusercontent.com/Starlit-Sky-code/dsh-experience-optimizer/main/assets/ui-preview.png
+https://raw.githubusercontent.com/Starlit-Sky-code/dsh-plugin-trim/main/assets/ui-preview.png
 
 压缩链路：
-https://raw.githubusercontent.com/Starlit-Sky-code/dsh-experience-optimizer/main/assets/ui-compaction.png
+https://raw.githubusercontent.com/Starlit-Sky-code/dsh-plugin-trim/main/assets/ui-compaction.png
 
 两帧走查（真实界面，800×900，4 秒循环）：
-https://raw.githubusercontent.com/Starlit-Sky-code/dsh-experience-optimizer/main/assets/walkthrough.gif
+https://raw.githubusercontent.com/Starlit-Sky-code/dsh-plugin-trim/main/assets/walkthrough.gif
 ```
 
 **版本 / 许可证 / 兼容性**
@@ -186,7 +186,7 @@ dsh-plugin-trim is the checkup layer for DSH users who have accumulated many plu
 - Suggestions stay advisory: low-risk items apply only after explicit confirmation; the web apply button is a user action, while the agent tool path also asks the host by default (confirm is a proposal marker, allowed-once is the real grant). A snapshot is written first; agent-path rollback also requires host approval. Core, preset, and user-pinned items never change.
 - Read-only analysis: no network requests, no !!js execution, no third-party source edits; version exemptions and plugin upgrades are reported, never applied automatically.
 
-Token costs are character-based estimates, not billing amounts. 54% is sample data, not a close target. dsh-plugin-recipe (workflow recipe) is temporarily deprecated as of 2026-11-22: existing installs keep working, but no new features are planned; DSH native workflow / dsh-tool-workflow covers execution.
+Token costs are character-based estimates, not billing amounts. 54% is sample data, not a close target. dsh-plugin-recipe (workflow recipe) is frozen as of 2026-11-22 and lives in its own repository: existing installs keep working, but no new features are planned; DSH native workflow / dsh-tool-workflow covers execution.
 ```
 
 **Install**
@@ -231,7 +231,7 @@ compaction
 dsh-plugin-trim 0.5.9
 先体检，再决定关什么
 npm i dsh-plugin-trim
-github.com/Starlit-Sky-code/dsh-experience-optimizer
+github.com/Starlit-Sky-code/dsh-plugin-trim
 ```
 
 ### English short version
@@ -353,7 +353,7 @@ github.com/Starlit-Sky-code/dsh-experience-optimizer
 | 版本 0.5.9，npm 已发布 | `packages/plugin-trim/package.json` 的 `version`；`marketplace/STATUS.md` 的 npm 段；`npm view dsh-plugin-trim dist-tags.latest` → `0.5.9` |
 | 54% 是示例降幅，不是关闭目标 | `packages/plugin-trim/client.js` 的 54% 提示；`README.md` 的“建议关闭怎么判断”一节 |
 | token 成本按字符估算 | `packages/shared-meta/src/text.ts` 的 `estimateTokens()`；`packages/plugin-trim/src/config.ts` 的 `tokenRatio` |
-| `dsh-plugin-recipe` 已暂时废弃，不宣传 | `README.md` 的“暂时废弃：工作流配方”一节；`marketplace/STATUS.md` |
+| `dsh-plugin-recipe` 已迁出，不宣传 | `README.md` 的“工作流配方（已迁出）”一节 |
 
 ### 禁止说 / 不要暗示
 
@@ -368,7 +368,7 @@ github.com/Starlit-Sky-code/dsh-experience-optimizer
 - ❌ “token 计费精确到元/分”——token 数是字符估算，不是账单。
 - ❌ “关掉一定省”——只结算可归属 token 差值，可能被同窗口变化影响。
 - ❌ “100% 识别插件归属”——无法归属的部分明确标为 `unattributed`。
-- ❌ 把 `dsh-plugin-recipe` 的工作流蓝图当作当前卖点——它已暂时废弃，只保留说明。
+- ❌ 把 `dsh-plugin-recipe` 的工作流蓝图当作当前卖点——它已冻结并迁出，只保留说明。
 - ❌ “零风险”“绝对安全”“不会误关”——只承诺保护名单、确认/审批、快照与回滚这些机制。
 
 ### 数字口径
@@ -388,6 +388,6 @@ github.com/Starlit-Sky-code/dsh-experience-optimizer
 - [ ] 所有收益表述都能落到“应用前基线 → 重启后结算 → 可能仅供参考”。
 - [ ] 没有用户量、下载量、排名、奖项等未核验数据。
 - [ ] 没有把能力面写成安全审计。
-- [ ] 没有把 recipe 的工作流蓝图写成当前卖点。
+- [ ] 没有把 recipe 的工作流蓝图写成当前卖点（已迁出主仓）。
 - [ ] 安装命令带 `@0.5.9`，或明确说明省略版本号即取 latest。
 - [ ] 截图/GIF 均来自 0.5.9 真实控制台；发布前确认 `assets/walkthrough.gif` 已入库。

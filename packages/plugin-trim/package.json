@@ -135,12 +135,12 @@
   "author": "Starlit-Sky-code",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Starlit-Sky-code/dsh-experience-optimizer.git",
+    "url": "git+https://github.com/Starlit-Sky-code/dsh-plugin-trim.git",
     "directory": "packages/plugin-trim"
   },
-  "homepage": "https://github.com/Starlit-Sky-code/dsh-experience-optimizer/tree/main/packages/plugin-trim#readme",
+  "homepage": "https://github.com/Starlit-Sky-code/dsh-plugin-trim/tree/main/packages/plugin-trim#readme",
   "bugs": {
-    "url": "https://github.com/Starlit-Sky-code/dsh-experience-optimizer/issues"
+    "url": "https://github.com/Starlit-Sky-code/dsh-plugin-trim/issues"
   },
   "publishConfig": {
     "access": "public"

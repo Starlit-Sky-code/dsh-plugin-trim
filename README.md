@@ -1,11 +1,11 @@
-# DSH 插件体检
+# dsh-plugin-trim
 
-<p align="center"><a href="https://starlit-sky-code.github.io/dsh-experience-optimizer/">在线宣传页</a> · <a href="README.en.md">English</a> · <strong>简体中文</strong></p>
+<p align="center"><a href="https://starlit-sky-code.github.io/dsh-plugin-trim/">在线宣传页</a> · <a href="README.en.md">English</a> · <strong>简体中文</strong></p>
 
-![DSH 插件体检](assets/banner.svg)
+![dsh-plugin-trim](assets/banner.svg)
 
 <p align="center">
-  <a href="https://github.com/Starlit-Sky-code/dsh-experience-optimizer/actions/workflows/ci.yml"><img alt="持续集成" src="https://github.com/Starlit-Sky-code/dsh-experience-optimizer/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/Starlit-Sky-code/dsh-plugin-trim/actions/workflows/ci.yml"><img alt="持续集成" src="https://github.com/Starlit-Sky-code/dsh-plugin-trim/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://www.npmjs.com/package/dsh-plugin-trim"><img alt="npm dsh-plugin-trim" src="https://img.shields.io/npm/v/dsh-plugin-trim?label=dsh-plugin-trim"></a>
   <a href="LICENSE"><img alt="许可证：AGPL-3.0" src="https://img.shields.io/badge/License-AGPL--3.0-blue.svg"></a>
 </p>
@@ -70,12 +70,12 @@ DSH 插件装得越多，越容易出现三类问题：
 - **兼容性变脆**：插件↔插件、插件↔DSH 运行时、配置集/工作区之间互相冲突。
 - **能力面不透明**：哪些插件能执行 shell、联网、写文件，缺少一张静态清单。
 
-`dsh-experience-optimizer` 把这三件事放进一个套件：
+`dsh-plugin-trim` 把这三件事放进一次体检：
 
 | 插件 | 职责 |
 |---|---|
 | [`dsh-plugin-trim`](packages/plugin-trim) | 只读扫描上下文成本与兼容性，生成可解释的保留/启用/禁用建议；低风险项经用户确认后应用，Agent 工具路径默认还需宿主审批，支持快照回滚 |
-| `dsh-plugin-recipe` | **暂时废弃**：原工作流配方；保留现有安装，不再新增功能 |
+| [`dsh-plugin-recipe`](https://github.com/Starlit-Sky-code/dsh-plugin-recipe) | 工作流蓝图，已冻结并迁到独立仓库；仅保留现有安装 |
 
 `dsh-shared-meta` 是私有共享包，构建时内联，不增加运行时安装负担。
 
@@ -167,9 +167,9 @@ DSH 插件装得越多，越容易出现三类问题：
 | 配置集 | 多个配置集的启用差异、锁文件漂移 |
 | 工作区 | `AGENTS.md`/`CLAUDE.md` 与插件规则重叠 |
 
-### 工作流蓝图（暂时废弃）
+### 工作流蓝图（已迁出）
 
-`dsh-plugin-recipe` 自 2026-11-22 起暂时冻结，不再新增功能。现有安装仍可生成、校验和导出蓝图；DSH 原生 `workflow` 工具已覆盖执行层。详见[暂时废弃说明](#暂时废弃工作流配方)。
+`dsh-plugin-recipe` 自 2026-11-22 起冻结，并已迁到独立仓库 [Starlit-Sky-code/dsh-plugin-recipe](https://github.com/Starlit-Sky-code/dsh-plugin-recipe)。现有安装仍可生成、校验和导出蓝图；DSH 原生 `workflow` 工具已覆盖执行层。未安装时设置页不显示「工作流配方」页签。
 
 ## 网页控制台
 
@@ -198,26 +198,26 @@ DSH 插件装得越多，越容易出现三类问题：
 | `trim_apply_profile` | 提案 + 宿主审批 `allowed-once` 后应用低风险项 |
 | `trim_rollback_profile` | 宿主审批后恢复上一次精简方案 |
 
-## 暂时废弃：工作流配方
+## 工作流配方（已迁出）
 
-`dsh-plugin-recipe` 自 **2026-11-22** 起暂时废弃（temporarily deprecated），不再新增功能。
+`dsh-plugin-recipe` 自 **2026-11-22** 起冻结，并已迁到独立仓库；不再新增功能。
 
 - 现有安装仍可生成、校验和导出蓝图；仅接收安全/兼容修复。
 - DSH 原生 `workflow` / `dsh-tool-workflow` 已覆盖执行层；纯静态蓝图不再是最高杠杆。
 - 未安装 recipe 时，设置页不再显示「工作流配方」页签；已安装时页签会标注「已冻结」并显示说明。
 - npm 包不会被删除；安装旧版本会看到 deprecation 提示。
-- 复活条件见 [`packages/plugin-recipe/README.md`](packages/plugin-recipe/README.md)。
+- 仓库：<https://github.com/Starlit-Sky-code/dsh-plugin-recipe>（冻结维护，仅接收安全/兼容修复；复活条件见独立仓库 README）。
 
 ## 市场与发布
 
 - npm：<https://www.npmjs.com/package/dsh-plugin-trim>
-- Release：<https://github.com/Starlit-Sky-code/dsh-experience-optimizer/releases>
+- Release：<https://github.com/Starlit-Sky-code/dsh-plugin-trim/releases>
 - dshopen.org：<https://dshopen.org/zh/plugins/dsh-plugin-trim/>
 - dshbase.com：<https://dshbase.com/plugins/dsh-plugin-trim/>
-- dsh.so：<https://www.dsh.so/artifact/dsh-experience-optimizer/>
+- dsh.so：<https://www.dsh.so/artifact/dsh-plugin-trim/>
 - DSH 自定义索引：
   ```text
-  https://raw.githubusercontent.com/Starlit-Sky-code/dsh-experience-optimizer/main/marketplace/index.json
+  https://raw.githubusercontent.com/Starlit-Sky-code/dsh-plugin-trim/main/marketplace/index.json
   ```
 
 市场收录状态见 [marketplace/DISTRIBUTION.md](marketplace/DISTRIBUTION.md)。
@@ -251,7 +251,7 @@ pnpm verify
 
 如果它帮你少踩一次插件冲突、或者看清了上下文成本，欢迎点个 Star ⭐：
 
-<https://github.com/Starlit-Sky-code/dsh-experience-optimizer>
+<https://github.com/Starlit-Sky-code/dsh-plugin-trim>
 
 ## 许可证
 

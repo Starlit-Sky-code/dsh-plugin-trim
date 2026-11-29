@@ -3,7 +3,7 @@
 **仓库**
 
 ```text
-https://github.com/Starlit-Sky-code/dsh-experience-optimizer
+https://github.com/Starlit-Sky-code/dsh-plugin-trim
 ```
 
 **建议 Topics**
@@ -38,7 +38,7 @@ npm i dsh-plugin-trim
 
 **长描述**
 
-`dsh-experience-optimizer` 面向已安装多个 DSH 插件、但被常驻上下文成本和插件冲突困扰的
+`dsh-plugin-trim` 面向已安装多个 DSH 插件、但被常驻上下文成本和插件冲突困扰的
 开发者。核心是 `dsh-plugin-trim`：它不替代 `dsh-context` 或 `dsh-plugin-health`，而是回答
 更具体的三个问题——哪个插件常驻最贵、压缩链路是否在打架、关掉之后实测省了多少。
 
@@ -60,7 +60,7 @@ npm i dsh-plugin-trim
 
 token 成本按字符估算，不是账单金额；54% 是示例降幅，不是关闭目标。
 
-`dsh-plugin-recipe`（工作流配方）已自 2026-11-22 起暂时废弃：不再新增功能，仅保留现有
+`dsh-plugin-recipe`（工作流配方）已自 2026-11-22 起冻结并迁到独立仓库：不再新增功能，仅保留现有
 安装的生成/校验/导出能力；DSH 原生 `workflow` / `dsh-tool-workflow` 已覆盖执行层。
 许可证 AGPL-3.0。
 
@@ -74,13 +74,13 @@ token 成本按字符估算，不是账单金额；54% 是示例降幅，不是�
 
 ```text
 控制台总览：
-https://raw.githubusercontent.com/Starlit-Sky-code/dsh-experience-optimizer/main/assets/ui-preview.png
+https://raw.githubusercontent.com/Starlit-Sky-code/dsh-plugin-trim/main/assets/ui-preview.png
 
 压缩链路：
-https://raw.githubusercontent.com/Starlit-Sky-code/dsh-experience-optimizer/main/assets/ui-compaction.png
+https://raw.githubusercontent.com/Starlit-Sky-code/dsh-plugin-trim/main/assets/ui-compaction.png
 
 两帧走查（真实界面，800×900，4 秒循环）：
-https://raw.githubusercontent.com/Starlit-Sky-code/dsh-experience-optimizer/main/assets/walkthrough.gif
+https://raw.githubusercontent.com/Starlit-Sky-code/dsh-plugin-trim/main/assets/walkthrough.gif
 ```
 
 **版本 / 许可证 / 兼容性**

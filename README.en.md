@@ -1,11 +1,11 @@
-# DSH Plugin Checkup
+# dsh-plugin-trim
 
-<p align="center"><strong>English</strong> · <a href="README.md">简体中文</a> · <a href="https://starlit-sky-code.github.io/dsh-experience-optimizer/">Live site</a></p>
+<p align="center"><strong>English</strong> · <a href="README.md">简体中文</a> · <a href="https://starlit-sky-code.github.io/dsh-plugin-trim/">Live site</a></p>
 
-![DSH Plugin Checkup](assets/banner.svg)
+![dsh-plugin-trim](assets/banner.svg)
 
 <p align="center">
-  <a href="https://github.com/Starlit-Sky-code/dsh-experience-optimizer/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Starlit-Sky-code/dsh-experience-optimizer/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/Starlit-Sky-code/dsh-plugin-trim/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Starlit-Sky-code/dsh-plugin-trim/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://www.npmjs.com/package/dsh-plugin-trim"><img alt="npm dsh-plugin-trim" src="https://img.shields.io/npm/v/dsh-plugin-trim?label=dsh-plugin-trim"></a>
   <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/License-AGPL--3.0-blue.svg"></a>
 </p>
@@ -55,7 +55,7 @@ Open **Settings → Plugin checkup** after installing. If it does not appear, re
 ![Plugin checkup console](assets/ui-preview.png)
 
 - **`dsh-plugin-trim`** scans plugin context cost and compatibility, then builds an explainable keep/enable/disable plan. Low-risk items apply only after explicit confirmation; the agent tool path also asks the host by default. A restore point is written first.
-- `dsh-plugin-recipe` is **temporarily deprecated**. Existing installs keep working, but no new features are planned; DSH native workflow tools cover execution.
+- [`dsh-plugin-recipe`](https://github.com/Starlit-Sky-code/dsh-plugin-recipe) is **frozen** and lives in its own repository. Existing installs keep working; no new features are planned, because native workflow tools cover execution.
 - **Guide / About / Settings** tabs make the first run explicit instead of hiding safety rules in documentation; About includes an inline hero SVG, real links, copyright, QQ group `1134419871`, and clearly marked donation placeholders.
 - Settings includes layout/density/collapse preferences, editable plugin policy fields with an Apply button that appears after changes, an npm update check, and Issue shortcuts. A first-run activation card shows the five-step tutorial after enabling; a one-time main-screen guide also points to More → Settings → Plugin checkup.
 - In conversation: a brief “Measure first, then decide what to close” reminder above the composer, and a token strip in expanded reasoning. Read-only, once per session, dismissible.
@@ -154,32 +154,32 @@ pnpm verify
 - Marketing copy: [docs/marketing.md](docs/marketing.md)
 - Promo copy: [docs/promo-copy.md](docs/promo-copy.md)
 
-## Temporarily deprecated: workflow recipe
+## Workflow recipe (moved out)
 
-`dsh-plugin-recipe` is **temporarily deprecated** as of **2026-11-22**.
+`dsh-plugin-recipe` was **frozen** on **2026-11-22** and now lives in its own repository.
 
 - Existing installs can still generate, validate, and export blueprints; security and compatibility fixes only.
 - DSH native `workflow` / `dsh-tool-workflow` already cover execution; static blueprints are no longer the highest-leverage layer.
 - The recipe tab is hidden when the package is not installed. When installed, it shows a **Frozen** badge and a deprecation notice.
 - The npm package stays published; installing it shows a deprecation warning.
-- Revival criteria are documented in [`packages/plugin-recipe/README.md`](packages/plugin-recipe/README.md).
+- Repository: <https://github.com/Starlit-Sky-code/dsh-plugin-recipe> (frozen; security and compatibility fixes only).
 
 ## Links
 
 - npm: <https://www.npmjs.com/package/dsh-plugin-trim>
-- Releases: <https://github.com/Starlit-Sky-code/dsh-experience-optimizer/releases>
-- Issues: <https://github.com/Starlit-Sky-code/dsh-experience-optimizer/issues>
+- Releases: <https://github.com/Starlit-Sky-code/dsh-plugin-trim/releases>
+- Issues: <https://github.com/Starlit-Sky-code/dsh-plugin-trim/issues>
 - Docs: [architecture](docs/architecture.md) · [compatibility](docs/compatibility.md) · [UI](docs/ui.md)
 
 ## Star
 
 If it helps you avoid a plugin conflict or see where your context budget goes, a Star is appreciated ⭐:
 
-<https://github.com/Starlit-Sky-code/dsh-experience-optimizer>
+<https://github.com/Starlit-Sky-code/dsh-plugin-trim>
 
 ## License
 
 [AGPL-3.0-only](LICENSE). If you modify and provide this software over a network, you must offer the corresponding source.
 
-<p align="center"><img src="icon.png" width="56" alt="DSH Plugin Checkup icon"></p>
+<p align="center"><img src="icon.png" width="56" alt="dsh-plugin-trim icon"></p>
 <p align="center"><sub>Copyright © 2026 Starlit Sky · AGPL-3.0-only</sub></p>

@@ -2,13 +2,13 @@
 
 **提交对象**
 
-仓库：`https://github.com/Starlit-Sky-code/dsh-experience-optimizer`
+仓库：`https://github.com/Starlit-Sky-code/dsh-plugin-trim`
 
 发布 npm 后提交：
 
 - `dsh-plugin-trim`
 
-`dsh-plugin-recipe` 已暂时废弃，不再作为新条目推广；现有安装继续可用。
+`dsh-plugin-recipe` 已冻结并迁到独立仓库，不再作为新条目推广；现有安装继续可用。
 
 **Entry type**
 
@@ -28,7 +28,7 @@ Four-check plugin diagnostics for DSH: load, compatibility, context cost, and co
 
 **长描述**
 
-`dsh-experience-optimizer` is the checkup layer for DSH users who have accumulated many
+`dsh-plugin-trim` is the checkup layer for DSH users who have accumulated many
 plugins and now face resting context cost and plugin conflicts. The active package is
 `dsh-plugin-trim`. It is not a replacement for `dsh-context` or `dsh-plugin-health`; it
 answers three narrower questions: which plugin is expensive at rest, is the compaction
@@ -63,7 +63,7 @@ stack coherent, and what did an apply actually save?
 Token costs are character-based estimates, not billing amounts. 54% is sample data, not a
 close target.
 
-`dsh-plugin-recipe` (workflow recipe) is temporarily deprecated as of 2026-11-22:
+`dsh-plugin-recipe` (workflow recipe) is frozen as of 2026-11-22 and lives in its own repository:
 existing installs keep working, but no new features are planned; DSH native `workflow` /
 `dsh-tool-workflow` covers execution.
 

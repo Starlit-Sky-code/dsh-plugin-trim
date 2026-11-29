@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: 市场收录状态（先看这里）
-    url: https://github.com/Starlit-Sky-code/dsh-experience-optimizer/blob/main/marketplace/STATUS.md
+    url: https://github.com/Starlit-Sky-code/dsh-plugin-trim/blob/main/marketplace/STATUS.md
     about: dsh-plugin.org / dshopen.org / dshbase.com / awesome-dsh-plugin 的收录与版本进度，避免重复反馈。
   - name: 使用文档
-    url: https://github.com/Starlit-Sky-code/dsh-experience-optimizer#readme
+    url: https://github.com/Starlit-Sky-code/dsh-plugin-trim#readme
     about: 安装、四维结论、应用与回滚、安全边界与常见问题。

@@ -5,6 +5,13 @@ All notable changes to this repository are documented here. Versions follow
 
 ## [Unreleased]
 
+### Removed
+
+- 工作流蓝图 `dsh-plugin-recipe` 迁到独立仓库
+  <https://github.com/Starlit-Sky-code/dsh-plugin-recipe>（冻结维护）；主仓删除
+  `packages/plugin-recipe`、`examples/recipe.patch.yml`、release 工作流中的 recipe
+  产物与 `SMOKE_RECIPE`/`PUBLISH_RECIPE` 分支。
+
 ### Added
 
 - **Background update**: `POST /update/apply` calls the DSH plugin manager's
@@ -316,7 +323,7 @@ All notable changes to this repository are documented here. Versions follow
   package READMEs, the Settings “copy install command” action, marketplace copy,
   and the promo page. The optional recipe is `npm i dsh-plugin-recipe`.
 - The promo page is live at
-  <https://starlit-sky-code.github.io/dsh-experience-optimizer/> and deploys from
+  <https://starlit-sky-code.github.io/dsh-plugin-trim/> and deploys from
   the `promo-site` branch.
 - Promo typography and motion refined: a deliberate four-line hero, fluid display
   scale, balanced section headings, a live ticker, pointer spotlight, instrument

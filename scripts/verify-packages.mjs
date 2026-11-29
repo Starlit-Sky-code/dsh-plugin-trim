@@ -4,7 +4,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const plugins = ['plugin-trim', 'plugin-recipe']
+const plugins = ['plugin-trim']
 const failures = []
 
 for (const directory of plugins) {
@@ -97,7 +97,7 @@ if (failures.length > 0) {
   for (const failure of failures) console.error(`- ${failure}`)
   process.exit(1)
 }
-console.log('Packaging verification passed for dsh-plugin-trim and dsh-plugin-recipe.')
+console.log('Packaging verification passed for dsh-plugin-trim.')
 
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

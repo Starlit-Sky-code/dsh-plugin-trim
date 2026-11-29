@@ -1,9 +1,9 @@
 {
-  "name": "dsh-experience-optimizer",
+  "name": "dsh-plugin-trim-workspace",
   "version": "0.5.9",
   "private": true,
   "type": "module",
-  "description": "DSH plugin checkup suite: token-cost audit, compatibility matrix, reversible trim plan",
+  "description": "dsh-plugin-trim: audit DSH plugin token cost and compatibility, then apply a reversible trim plan",
   "license": "AGPL-3.0-only",
   "dsh": {
     "bundle": {
@@ -19,12 +19,13 @@
     "build": "pnpm -r --workspace-concurrency=1 build",
     "typecheck": "pnpm -r typecheck",
     "test": "vitest run",
-    "verify": "pnpm build && node scripts/verify-packages.mjs && vitest run",
+    "verify": "pnpm build && node scripts/verify-packages.mjs && node scripts/verify-naming.mjs && vitest run",
     "smoke:profile": "node scripts/smoke-profile.mjs",
     "report": "node scripts/acceptance-report.mjs",
     "promo": "node scripts/make-promo.mjs",
     "market:index": "node scripts/build-market-index.mjs",
-    "market:check": "node scripts/build-market-index.mjs --check"
+    "market:check": "node scripts/build-market-index.mjs --check",
+    "naming:check": "node scripts/verify-naming.mjs"
   },
   "devDependencies": {
     "@deepseek-ai/dsh-plugin-market-index": "0.2.2-rc.1",
@@ -41,11 +42,11 @@
   "author": "Starlit-Sky-code",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Starlit-Sky-code/dsh-experience-optimizer.git"
+    "url": "git+https://github.com/Starlit-Sky-code/dsh-plugin-trim.git"
   },
-  "homepage": "https://github.com/Starlit-Sky-code/dsh-experience-optimizer#readme",
+  "homepage": "https://github.com/Starlit-Sky-code/dsh-plugin-trim#readme",
   "bugs": {
-    "url": "https://github.com/Starlit-Sky-code/dsh-experience-optimizer/issues"
+    "url": "https://github.com/Starlit-Sky-code/dsh-plugin-trim/issues"
   },
   "keywords": [
     "dsh",

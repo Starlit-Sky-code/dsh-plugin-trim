@@ -28,31 +28,39 @@ jobs:
           registry-url: https://registry.npmjs.org
 
       - run: pnpm install --frozen-lockfile
+
+      # Guard against shipping the wrong version under a tag (the repo used to
+      # publish many tags per day; a tag must now match the package version).
+      - name: Check tag matches package version
+        run: |
+          pkg="$(node -p "require('./packages/plugin-trim/package.json').version")"
+          test "v$pkg" = "$GITHUB_REF_NAME" || {
+            echo "tag $GITHUB_REF_NAME does not match package version $pkg"
+            exit 1
+          }
+
       - run: pnpm verify
 
-      - name: Build release tarballs
+      - name: Build release tarball
         run: |
           mkdir -p release-assets
           (cd packages/plugin-trim && pnpm pack --pack-destination ../../release-assets)
-          (cd packages/plugin-recipe && pnpm pack --pack-destination ../../release-assets)
 
       # npm publishing is optional until the repository has an NPM_TOKEN secret.
       # Without it, the tag still produces a GitHub release.
-      - name: Publish packages (idempotent)
+      - name: Publish package (idempotent)
         run: |
           if [ -z "${NPM_TOKEN:-}" ]; then
             echo "NPM_TOKEN is not configured; skipping npm publish."
             exit 0
           fi
-          for dir in packages/plugin-trim packages/plugin-recipe; do
-            name="$(node -p "require('./$dir/package.json').name")"
-            version="$(node -p "require('./$dir/package.json').version")"
-            if npm view "$name@$version" version >/dev/null 2>&1; then
-              echo "$name@$version is already published; skipping."
-            else
-              (cd "$dir" && npm publish --access public)
-            fi
-          done
+          name="$(node -p "require('./packages/plugin-trim/package.json').name")"
+          version="$(node -p "require('./packages/plugin-trim/package.json').version")"
+          if npm view "$name@$version" version >/dev/null 2>&1; then
+            echo "$name@$version is already published; skipping."
+          else
+            (cd packages/plugin-trim && npm publish --access public)
+          fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
@@ -70,7 +78,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-      - name: Upload release tarballs
+      - name: Upload release tarball
         run: gh release upload "$GITHUB_REF_NAME" release-assets/*.tgz --clobber
         env:
           GH_TOKEN: ${{ github.token }}

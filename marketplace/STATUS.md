@@ -22,6 +22,19 @@
 - 下一动作：issue #880 追加根别名证据（草稿见 [`dsh-plugin-org.md`](dsh-plugin-org.md)）；
   若仍不收录，按 Plan B 建独立单包仓库作为收录入口。
 
+## 改名与拆仓（2026-11-29）
+
+- GitHub 仓库改名为 **dsh-plugin-trim**（旧名自动重定向）：仓库名、npm 包名、README 标题
+  三者统一；内部 `/api/dsh-experience-optimizer` 与 `$DSH_HOME/experience-optimizer`
+  保持不变，避免已有安装与历史数据断掉。
+- 工作流蓝图 `dsh-plugin-recipe` 拆到独立仓库
+  <https://github.com/Starlit-Sky-code/dsh-plugin-recipe>（冻结在 0.3.11，仅安全/兼容修复）；
+  主仓删除该包，release 工作流只发布 `dsh-plugin-trim`。
+- 发布历史：`v0.3.1`–`v0.5.9` 的 tag 与 Release 合并为一次 `v0.5.10` 发布；
+  tag→commit 映射见 [`docs/release-history.md`](../docs/release-history.md)。
+- 防回归：`scripts/verify-naming.mjs` 已接入 `pnpm verify`，旧仓库名残留会让 CI 失败；
+  release 工作流新增 tag 与包版本一致性检查。
+
 ## 市场快照（2026-11-22 13:30）
 
 | 渠道 | 状态 | 版本 / 证据 | 待处理 |
@@ -37,10 +50,10 @@
 
 ## GitHub
 
-- 仓库：<https://github.com/Starlit-Sky-code/dsh-experience-optimizer>
+- 仓库：<https://github.com/Starlit-Sky-code/dsh-plugin-trim>
 - 默认分支：`main`
 - Topics：`dsh-plugin`、`deepseek-harness`、`dsh-plugin-suite`、`plugin-compatibility`
-- Release：<https://github.com/Starlit-Sky-code/dsh-experience-optimizer/releases/tag/v0.5.9>
+- Release：<https://github.com/Starlit-Sky-code/dsh-plugin-trim/releases/tag/v0.5.9>
 - Release assets：
   - `dsh-plugin-trim-0.5.9.tgz`
   - `dsh-plugin-recipe-0.3.11.tgz`（冻结线，仅废弃说明）
@@ -52,7 +65,7 @@
 ## 自定义 DSH 插件市场索引
 
 ```text
-https://raw.githubusercontent.com/Starlit-Sky-code/dsh-experience-optimizer/main/marketplace/index.json
+https://raw.githubusercontent.com/Starlit-Sky-code/dsh-plugin-trim/main/marketplace/index.json
 ```
 
 索引为 format 1，只包含活跃的 `dsh-plugin-trim`；recipe 已从索引移除。生成与校验：
@@ -79,7 +92,7 @@ pnpm market:check
 
 ## dsh.so
 
-- 已自动收录为 **ecosystem-plugin**：<https://www.dsh.so/artifact/dsh-experience-optimizer/>
+- 已自动收录为 **ecosystem-plugin**：<https://www.dsh.so/artifact/dsh-plugin-trim/>
 - 安全：`LowRisk`；等级：`L5 · Ecosystem plugin`
 - **不是可安装插件**：根包没有 `dsh.bundle`，页面给出的 `github:...#v0.2.2` 安装命令不会挂载插件。
 - 后续：发布 npm 后让 dsh.so 索引两个子包，或增加根级 meta-bundle。
@@ -94,7 +107,7 @@ pnpm market:check
   - recipe 页面保留但不再推广（已冻结）
 - **dshbase.com：页面已上线，版本与安装命令均滞后（2026-11-22 复核）**
   - <https://dshbase.com/plugins/dsh-plugin-trim/>
-  - 页面仍显示 0.2.4，安装命令仍指向 `github:Starlit-Sky-code/dsh-experience-optimizer`（根包无 `dsh.bundle`，不会挂载插件）
+  - 页面仍显示 0.2.4，安装命令仍指向 `github:Starlit-Sky-code/dsh-plugin-trim`（根包无 `dsh.bundle`，不会挂载插件）
   - recipe 页面保留但不再推广（已冻结）
 - **awesome-dsh-plugin：已提交版本更新 PR [#17688](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/17688)（v0.3.1 → v0.5.9，等待合并）**
 - 原条目仍在，数据滞后（2026-11-22 复核）
@@ -123,6 +136,6 @@ pnpm market:check
 - 主标语：**少一点插件负担，多一点兼容确定性。**
 - 宣传图：[`assets/promo.png`](../assets/promo.png)
 - README 横幅：[`assets/banner.png`](../assets/banner.png)
-- 宣传站：<https://starlit-sky-code.github.io/dsh-experience-optimizer/>（`promo-site` 分支；新增走查 GIF 区块）
-- 走查 GIF（线上）：<https://starlit-sky-code.github.io/dsh-experience-optimizer/assets/walkthrough.gif>
+- 宣传站：<https://starlit-sky-code.github.io/dsh-plugin-trim/>（`promo-site` 分支；新增走查 GIF 区块）
+- 走查 GIF（线上）：<https://starlit-sky-code.github.io/dsh-plugin-trim/assets/walkthrough.gif>
 - 文案与市场描述：[`docs/marketing.md`](../docs/marketing.md)

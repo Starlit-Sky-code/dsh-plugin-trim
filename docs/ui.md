@@ -150,9 +150,9 @@ section id 为 `experience-optimizer`，图标是 16px 的三段滑杆 SVG。
 - 展示校验 error/warn 与蓝图不确定性；
 - 可导出 Markdown + JSON 运行手册到 DSH 数据目录。
 
-> 替代：DSH 原生 `workflow` / `dsh-tool-workflow`。复活条件见
-> `packages/plugin-recipe/README.md`。现有安装如需精确的 agent-scope 校验，仍以
-> `recipe_plan_workflow` 工具为准。
+> 替代：DSH 原生 `workflow` / `dsh-tool-workflow`。复活条件见独立仓库
+> <https://github.com/Starlit-Sky-code/dsh-plugin-recipe>。现有安装如需精确的
+> agent-scope 校验，仍以 `recipe_plan_workflow` 工具为准。
 
 ## 架构
 
@@ -160,8 +160,8 @@ section id 为 `experience-optimizer`，图标是 16px 的三段滑杆 SVG。
 packages/plugin-trim/
   client.js                 # 浏览器半身：__ModuleLoader__ 包装 + React 面板
   src/api.ts                # /api/dsh-experience-optimizer/*
-packages/plugin-recipe/       # 暂时废弃；保留 Host API 供现有安装
-  src/api.ts                  # /api/dsh-experience-optimizer/recipe/*
+（recipe 已迁出主仓；旧安装仍调用）
+  /api/dsh-experience-optimizer/recipe/*   # 由 dsh-plugin-recipe 独立仓库提供
 packages/shared-meta/
   src/http.ts               # 同源检查、限量 JSON body、JSON 响应
 ```
@@ -210,7 +210,7 @@ pnpm verify
 ```bash
 dsh plugin --profile tmp-web add "$PWD/packages/plugin-trim"
 # 仅在验证已冻结的 recipe 页签时追加：
-# dsh plugin --profile tmp-web add "$PWD/packages/plugin-recipe"
+# dsh plugin --profile tmp-web add dsh-plugin-recipe
 dsh --profile tmp-web --port 3091 --no-open
 ```
 

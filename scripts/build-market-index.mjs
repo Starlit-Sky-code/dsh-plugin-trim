@@ -111,7 +111,7 @@ function resolveRepo() {
   } catch {
     // Fall through to the configured default.
   }
-  return 'Starlit-Sky-code/dsh-experience-optimizer'
+  return 'Starlit-Sky-code/dsh-plugin-trim'
 }
 
 

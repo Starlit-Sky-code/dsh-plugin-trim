@@ -1,11 +1,11 @@
 # DSH 插件市场条目
 
-本目录包含 `dsh-experience-optimizer` 的 DSH 格式 1 市场索引与社区市场提交文案。
+本目录包含 `dsh-plugin-trim` 的 DSH 格式 1 市场索引与社区市场提交文案。
 
 ## 1. 自定义 DSH 插件市场索引
 
 `index.json` 是 [DSH Plugin Market](../../docs/compatibility.md) 可读取的格式 1 索引。
-它只列出活跃的 `dsh-plugin-trim`（`dsh-plugin-recipe` 已暂时废弃并从索引移除），并使用当前 Git commit 作为 Git 安装源。
+它只列出活跃的 `dsh-plugin-trim`（`dsh-plugin-recipe` 已迁出主仓并从索引移除），并使用当前 Git commit 作为 Git 安装源。
 
 生成（必须在插件源码提交之后运行）：
 
@@ -15,7 +15,7 @@ pnpm market:index
 
 生成后托管到 GitHub：
 
-- `https://raw.githubusercontent.com/Starlit-Sky-code/dsh-experience-optimizer/main/marketplace/index.json`
+- `https://raw.githubusercontent.com/Starlit-Sky-code/dsh-plugin-trim/main/marketplace/index.json`
 - 或在 GitHub Pages 上提供同样的 JSON 文件。
 
 在 DSH 的「设置 → 插件市场」中加入该索引 URL，用户即可搜索并安装
@@ -56,12 +56,12 @@ pnpm market:index
 
 ## 4. npm
 
-`dsh-plugin-trim` 通过 tag 触发的 Release 工作流发布；`dsh-plugin-recipe` 已冻结，仅保留现有版本。
+`dsh-plugin-trim` 通过 tag 触发的 Release 工作流发布；`dsh-plugin-recipe` 已迁到独立仓库，仅在安全/兼容修复时单独发布。
 首次发布需要：
 
 1. 在 GitHub 仓库 Settings → Secrets 中配置 `NPM_TOKEN`；
 2. 推送 `v0.2.7` tag；
-3. 工作流运行 `pnpm verify` 后发布 `dsh-plugin-trim`；recipe 默认跳过（`PUBLISH_RECIPE=0`）。
+3. 工作流运行 `pnpm verify` 后发布 `dsh-plugin-trim`。
 
 发布后，dsh-plugin.org / dsh.so 可以直接用 npm 包名收录，用户也可以：
 
@@ -73,4 +73,4 @@ npm i dsh-plugin-trim
 
 当前未发布 npm 时，推荐直接安装 release tarball：
 
-npm i "https://github.com/Starlit-Sky-code/dsh-experience-optimizer/releases/download/v0.5.9/dsh-plugin-trim-0.5.9.tgz"
+npm i "https://github.com/Starlit-Sky-code/dsh-plugin-trim/releases/download/v0.5.9/dsh-plugin-trim-0.5.9.tgz"
