@@ -18,69 +18,40 @@ All notable changes to this repository are documented here. Versions follow
   不再发布该包。
 - 发布历史合并：`v0.3.1`–`v0.5.9` 的 20 个 tag 与 Release 合并为本次 `v0.5.11`；
   映射表见 [`docs/release-history.md`](docs/release-history.md)，npm 旧版本仍可安装。
+- npm 元数据对齐“插件成本审计”定位：description 与 keywords 换成 token cost /
+  plugin audit / context budget / compaction 语义。
+- 根 `package.json` 声明 `dsh.bundle.patch`（指向 `packages/plugin-trim/cordis.patch.yml`）
+  并依赖 `dsh-plugin-trim`，让按根清单扫描的市场能识别别名 bundle。
+- 版本显示读取**已安装的 package.json**，体检、更新检查与关于页一致。
+- 安装指引统一为 `npm i dsh-plugin-trim`。
+- 界面：参数区改为可折叠并补悬停说明；设置页以 **Quick setup** 卡片开场；所有检查卡默认
+  折叠；结论改为**驾驶舱**；采用单色 pill + card 视觉语言；设置入口使用项目图标。
+- 应用后实测收益把正向差值标为回退（“优化后反而增加”）并给一键回滚。
 
 ### Added
 
+- **后台更新**：`POST /update/apply` 走 DSH 插件管理器的 `updateBundle`，更新卡可直接
+  下载并应用；可勾选“检查后自动下载并应用”，重启 DSH 后生效。
+- **Issue 模板**：bug / 功能建议 / 体检报告分享三个表单，外加指向市场状态文档的入口。
+- README 首屏新增「先看边界，再装」安全承诺摘要与「什么时候用它 / 什么时候不用它」
+  决策块；英文 README 同步。
+- `docs/marketing.md` 增加“命名与定位（唯一口径）”：一个产品名、一句写死的 tagline、
+  一组成本审计关键词。
 - `pnpm verify` 增加 `scripts/verify-naming.mjs`：旧仓库名残留会让 CI 失败（历史文件除外）。
 - Release 工作流新增 tag 与包版本一致性检查，避免 tag/版本错位。
 
 ### Fixed
 
+- GitHub Release 正文由 `scripts/release-notes.mjs` 从本文件生成（≤10 行、带安装命令），
+  不再只显示 Full Changelog 链接。
 - 市场索引、README 与宣传站的安装链接在仓库改名后仍指向旧地址。
-
-## [Unreleased]
 
 ### Removed
 
-- 工作流蓝图 `dsh-plugin-recipe` 迁到独立仓库
-  <https://github.com/Starlit-Sky-code/dsh-plugin-recipe>（冻结维护）；主仓删除
-  `packages/plugin-recipe`、`examples/recipe.patch.yml`、release 工作流中的 recipe
-  产物与 `SMOKE_RECIPE`/`PUBLISH_RECIPE` 分支。
+- 主仓删除 `packages/plugin-recipe`、`examples/recipe.patch.yml`、release 工作流中的
+  recipe 产物，以及 `SMOKE_RECIPE`/`PUBLISH_RECIPE` 分支。
 
-### Added
-
-- **Background update**: `POST /update/apply` calls the DSH plugin manager's
-  `updateBundle`, and the update card can download/apply directly. An opt-in
-  checkbox remembers “auto-download and apply after check”; DSH still needs a
-  restart to load the new code.
-- **Issue templates**: `.github/ISSUE_TEMPLATE/` now covers bug reports, feature
-  requests, and a dedicated **checkup report** form (real before/after token
-  deltas, with an explicit public-quote opt-in), plus a config that points at
-  the marketplace status doc. `CONTRIBUTING.md` now links the templates.
-- README 首屏新增「先看边界，再装」安全承诺摘要，以及「什么时候用它 / 什么时候不用它」
-  的决策块；英文 README 同步。
-- `docs/marketing.md` 增加“命名与定位（唯一口径）”：一个产品名、一句写死的 tagline、
-  一组成本审计关键词。
-
-### Changed
-
-- npm 元数据对齐“插件成本审计”定位：`dsh-plugin-trim` 的 description 与 keywords
-  换成 token cost / plugin audit / context budget / compaction 语义。
-- The repository root now declares `dsh.bundle.patch` (pointing at
-  `packages/plugin-trim/cordis.patch.yml`) and depends on `dsh-plugin-trim`, so
-  root-manifest marketplace scanners can identify the alias bundle.
-- Version display now reads the **installed package.json** instead of a bundled
-  constant, so the checkup, update check, and About page agree.
-- All install guidance uses the single command `npm i dsh-plugin-trim`.
-- “Parameter ranges” is now a collapsed optional section; each field has a
-  hover/focus explanation, and the read-only slider chrome was removed.
-- The settings page opens with a **Quick setup** card (current policy chips +
-  restore recommended defaults) instead of raw fields first.
-- All checkup cards start collapsed on every open; the duplicate four-metric
-  row was removed (its profile/write state moved into the cockpit subtitle).
-- The DSH settings entry now uses the project logo as its icon.
-- Adopted the monochrome, pill-and-card visual language (inspired by
-  `guanmo-ai/ui-moments`): sticky section pills, 13–16px card radii, hover lift,
-  and clearer status hierarchy.
-- The top verdict is now a **cockpit**: large status headline, four clickable
-  check cards, and primary actions; it replaces the thin verdict strip.
-- The post-apply measurement treats a positive delta as a regression
-  (“优化后反而增加”) with a one-click rollback.
-
-### Fixed
-
-- GitHub Release bodies are generated from this file by `scripts/release-notes.mjs`
-  (≤10 lines, install command, no bare Full Changelog link).
+## [Unreleased]
 
 ## [0.5.9] - 2026-11-22
 

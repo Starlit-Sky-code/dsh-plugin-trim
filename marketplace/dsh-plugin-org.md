@@ -98,7 +98,7 @@ Node：>=20
 > 只在维护者回复、或再次确认扫描失败时发一次；不要重复刷 issue。
 
 ```text
-0.5.11 起根 package.json 已声明别名 bundle，方便按根清单扫描：
+根 package.json 已声明别名 bundle，方便按根清单扫描：
 
 - dsh.bundle.patch: ./packages/plugin-trim/cordis.patch.yml（files 已包含该 patch）
 - dependencies: { "dsh-plugin-trim": "^0.5.11" }

@@ -36,6 +36,20 @@
 - 防回归：`scripts/verify-naming.mjs` 已接入 `pnpm verify`，旧仓库名残留会让 CI 失败；
   release 工作流新增 tag 与包版本一致性检查。
 
+## 市场快照（2026-11-29）
+
+| 渠道 | 状态 | 版本 / 证据 | 待处理 |
+|---|---|---|---|
+| npm | ✅ 可安装 | `dsh-plugin-trim@0.5.11`（latest）；近 7 天下载 4415（npm 统计窗口 11-21–11-27） | 无 |
+| GitHub Release | ✅ 可下载 | `v0.5.11`，正文为合并说明；tag 仅剩 v0.1.0 / v0.2.x / v0.5.11 | 无 |
+| 自定义市场索引 | ✅ 有效 | `marketplace/index.json` → 0.5.11 | 等第三方索引重新抓取 |
+| dsh-plugin.org | ❌ 404 | issue #880 OPEN；仓库改名后需确认抓取新根清单 | 用新 URL 追加一次证据（草稿见 `dsh-plugin-org.md`） |
+| dshopen.org | ⚠️ 版本滞后 | 页面仍 0.3.9 | 等索引刷新 |
+| dshbase.com | ⚠️ 版本与命令错误 | `softwareVersion: 0.2.4` | 重新反馈 issue #332 |
+| dsh.so | ⚠️ 旧 artifact 名 | 旧条目为 `dsh-experience-optimizer` | 等重新索引为 `dsh-plugin-trim` |
+| awesome-dsh-plugin | ⚠️ PR 待合并 | PR #17688 目标 0.5.9，且指向旧仓库名 | 更新 PR 或补评论 |
+| 宣传站 | ✅ 200 | <https://starlit-sky-code.github.io/dsh-plugin-trim/> | 无 |
+
 ## 市场快照（2026-11-22 13:30，历史快照）
 
 | 渠道 | 状态 | 版本 / 证据 | 待处理 |

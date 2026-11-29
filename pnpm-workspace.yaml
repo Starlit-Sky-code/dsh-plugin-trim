@@ -6,3 +6,5 @@ allowBuilds:
   koffi: false
   node-pty: false
   protobufjs: false
+minimumReleaseAgeExclude:
+  - dsh-plugin-trim@0.5.11

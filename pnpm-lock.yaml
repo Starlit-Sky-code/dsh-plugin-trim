@@ -167,8 +167,8 @@ importers:
   .:
     dependencies:
       dsh-plugin-trim:
-        specifier: ^0.5.9
-        version: 0.5.9(4c1dcf518ae3f6bbc17bdf168ea9a9ce)
+        specifier: ^0.5.11
+        version: 0.5.11(4c1dcf518ae3f6bbc17bdf168ea9a9ce)
     devDependencies:
       '@deepseek-ai/dsh-plugin-market-index':
         specifier: 0.2.2-rc.1
@@ -4053,8 +4053,8 @@ packages:
     resolution: {integrity: sha512-svtcdpS8CgJyqAjEQIXdb3OjhFVVYjzGAPO8WGCmRbrml64SPw/jJD4GoE98aR7r25A0XcgrK3F02yw9R/vhQw==}
     engines: {node: '>=0.3.1'}
 
-  dsh-plugin-trim@0.5.9:
-    resolution: {integrity: sha512-ZffBy76bMKewFDPOnrFmjpJSfy9yUIDy9uilZLzoVS+j0mXHGkmLYFkN5c0xezdVYUhoA9piM5MQTrndcMCDOg==}
+  dsh-plugin-trim@0.5.11:
+    resolution: {integrity: sha512-29TyFHJKKTOZmok8lNF2dwZRpzdhJpAzAwJOZzoR8VrO0yK7j7ATKV0U6Uz8VDBGC3fAZg1DeDlWDnLIS02/bQ==}
     engines: {dsh: '>=0.2.2-rc.1 <0.3.0', node: '>=20'}
     peerDependencies:
       '@deepseek-ai/cordis': ~4.1.0
@@ -10825,7 +10825,7 @@ snapshots:
   diff@9.0.0:
     optional: true
 
-  dsh-plugin-trim@0.5.9(4c1dcf518ae3f6bbc17bdf168ea9a9ce):
+  dsh-plugin-trim@0.5.11(4c1dcf518ae3f6bbc17bdf168ea9a9ce):
     dependencies:
       semver: 7.8.6
       yaml: 2.9.1
