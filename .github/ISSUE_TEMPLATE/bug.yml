@@ -1,0 +1,62 @@
+name: Bug 报告
+description: 装不上、体检结果异常、界面报错，或应用 / 回滚失败
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。提交前请确认：**不要粘贴对话内容、密钥、私有插件名或本机绝对路径**。
+  - type: input
+    id: versions
+    attributes:
+      label: 版本
+      description: DSH 版本、dsh-plugin-trim 版本、操作系统
+      placeholder: "DSH 0.2.2-rc.1 · dsh-plugin-trim 0.5.9 · macOS 15.1 / Windows 11 / Ubuntu 24.04"
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: 出问题的位置
+      options:
+        - 安装 / 插件管理器
+        - 设置 → 插件体检
+        - 对话内提醒或 thought line
+        - Agent 工具调用（trim_*）
+        - 应用精简方案或回滚
+        - 更新检查
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开设置 → 插件体检
+        2. 点击……
+        3. 看到……
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 期望结果 / 实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: 体检报告（可选，强烈建议）
+      description: 设置 → 插件体检 →「复制报告」，粘贴 Markdown。粘贴前请删掉私有插件名与路径。
+      render: markdown
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已删除对话内容、密钥和私有路径
+          required: true
+        - label: 我使用的是 npm 最新版（`npm i dsh-plugin-trim`）
+          required: false

@@ -9,6 +9,19 @@
 - `files` 包含该 patch；临时 profile 执行 `dsh plugin add .` 后，`--dump-config` 出现 `dsh-plugin-trim` row；
 - 仍等待 dsh-plugin.org 重新抓取根清单。
 
+## 安装面复核（2026-11-29）
+
+- 根 `package.json` 与 `packages/plugin-trim/package.json` 均声明 `dsh.bundle.patch`；子包另有
+  `dsh.client`（`platform: web`，注入设置页槽位），`files` 均包含对应文件。
+- `pnpm verify` 通过（21 个测试文件 / 122 tests）；`packages/plugin-trim/test/root-manifest.test.ts`
+  锁定根别名，防止扫描回归。
+- `pnpm smoke:profile` 通过：临时 profile 执行 `dsh plugin add` 后，`--dump-config` 出现
+  `dsh-plugin-trim` row。
+- 结论：**本地 / CLI 安装路径已无缺口**，剩余阻断只在第三方索引（dsh-plugin.org 404、
+  awesome PR #17688 未合并、dshopen.org 与 dshbase.com 版本滞后）。
+- 下一动作：issue #880 追加根别名证据（草稿见 [`dsh-plugin-org.md`](dsh-plugin-org.md)）；
+  若仍不收录，按 Plan B 建独立单包仓库作为收录入口。
+
 ## 市场快照（2026-11-22 13:30）
 
 | 渠道 | 状态 | 版本 / 证据 | 待处理 |

@@ -1,0 +1,54 @@
+name: 体检报告分享
+description: 贴一份真实体检结果，帮助别人判断“关掉之后到底省没省”
+title: "[体检报告] "
+labels: ["showcase"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这个模板专收**真实前后对比**：应用前的可归属 token、应用后重启再体检的实测差值。
+        数字比形容词有用。分享前请删掉私有插件名、路径与任何对话内容。
+  - type: input
+    id: scale
+    attributes:
+      label: 插件规模
+      description: 启用中的插件数量 / bundle 数量
+      placeholder: "31 个插件 / 12 个 bundle"
+    validations:
+      required: true
+  - type: input
+    id: before
+    attributes:
+      label: 应用前可归属 token
+      description: 上下文卡显示的字符估算值
+      placeholder: "18.4k"
+    validations:
+      required: true
+  - type: input
+    id: after
+    attributes:
+      label: 应用后实测差值
+      description: 重启后下一次体检结算的差值；负收益也欢迎贴
+      placeholder: "−2.1k（−11%）"
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: 体检报告 Markdown
+      description: 设置 → 插件体检 →「复制报告」
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 一句话结论（可选）
+      description: 例如“两个压缩后端打架，关掉其中一个后省了 2.1k”
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 授权
+      options:
+        - label: 我同意这份报告（已脱敏）被引用到 README 或宣传材料
+          required: false

@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-trim",
   "version": "0.5.9",
-  "description": "DSH plugin checkup and compatibility analyzer",
+  "description": "Audit DSH plugin token cost and compatibility conflicts, then apply a reversible trim plan",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -25,8 +25,11 @@
     "dsh",
     "dsh-plugin",
     "deepseek-harness",
+    "plugin-audit",
+    "token-cost",
+    "context-budget",
     "compatibility",
-    "plugin-management"
+    "compaction"
   ],
   "license": "AGPL-3.0-only",
   "icon": "./icon.png",

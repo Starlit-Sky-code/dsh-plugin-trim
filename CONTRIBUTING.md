@@ -16,6 +16,12 @@ pnpm verify
   that `dsh --dump-config` contains their rows. It requires a runnable `dsh` and `pnpm`;
   set `DSH_BIN` when `dsh` is not on `PATH`.
 
+## 提 Issue
+
+- **Bug**：用 `.github/ISSUE_TEMPLATE/bug.yml`，附「复制报告」脱敏后的 Markdown。
+- **功能建议**：用 `feature.yml`；涉及“自动关闭插件”或“执行插件代码”的，先说明为什么必须。
+- **体检报告分享**：用 `checkup-report.yml`，收真实的“应用前 → 重启后”差值，负收益也收。
+
 ## Layout
 
 ```text
@@ -54,3 +60,6 @@ assets/                 promotional images
    the tag and creates a GitHub release.
 
 `NPM_TOKEN` must be configured as a repository secret for the release workflow.
+
+Release 正文只写**用户可感知的变化**（行为、安装、兼容性、界面），不写实现细节；
+同一主题的碎改动合并成一个版本，不要在一天里连发多个只改 UI 细节的 patch。

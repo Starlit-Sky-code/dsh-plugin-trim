@@ -3,7 +3,7 @@
   "version": "0.5.9",
   "private": true,
   "type": "module",
-  "description": "DSH plugin checkup and compatibility analysis suite",
+  "description": "DSH plugin checkup suite: token-cost audit, compatibility matrix, reversible trim plan",
   "license": "AGPL-3.0-only",
   "dsh": {
     "bundle": {
@@ -53,6 +53,9 @@
     "deepseek-harness",
     "plugin-manager",
     "compatibility",
+    "token-cost",
+    "plugin-audit",
+    "compaction",
     "context",
     "plugin-suite"
   ],

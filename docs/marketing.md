@@ -50,6 +50,15 @@ token 成本按字符估算，不是账单金额；54% 是示例降幅，不是�
 插件升级和 patch 编辑只报告，不自动执行；只读分析不联网、不执行 `!!js`、不修改
 第三方插件源码。
 
+## 命名与定位（唯一口径，不再随版本漂移）
+
+- 对外只用一个名字：**`dsh-plugin-trim`**；中文副标题固定为“**DSH 插件体检**”。
+  `dsh-experience-optimizer` 只作为仓库/套件名出现，不再当作产品名。
+- tagline 写死为下面这句，release 正文、README 首屏、市场提交文案共用：
+  > 不是另一个上下文面板，而是插件体检：先量常驻成本，再看压缩链路，最后用实测决定关什么。
+- 定位钉在“**插件本体的成本与冲突**”，不与 `billion-context` / `dsh-context` 抢“上下文压缩”心智。
+- 搜索词优先用：`token cost audit`、`plugin budget`、`compaction conflict`；避免只写 `context compression`。
+
 ## 关键词
 
 `dsh`, `dsh-plugin`, `deepseek-harness`, `plugin-manager`, `compatibility`,

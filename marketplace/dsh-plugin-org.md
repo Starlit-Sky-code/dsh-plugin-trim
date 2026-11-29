@@ -92,3 +92,23 @@ DSH：>=0.2.2-rc.1 <0.3.0
 Node：>=20
 维护者：Starlit-Sky-code
 ```
+
+## issue #880 追加评论（根别名 bundle 证据）
+
+> 只在维护者回复、或再次确认扫描失败时发一次；不要重复刷 issue。
+
+```text
+0.5.9 起根 package.json 已声明别名 bundle，方便按根清单扫描：
+
+- dsh.bundle.patch: ./packages/plugin-trim/cordis.patch.yml（files 已包含该 patch）
+- dependencies: { "dsh-plugin-trim": "^0.5.9" }
+
+本地临时 profile 验证（dsh 0.2.2-rc.1）：
+  dsh plugin add <repo>/packages/plugin-trim
+  dsh --profile <tmp> --dump-config    # 出现 dsh-plugin-trim row
+
+子包自身也完整声明 dsh.bundle.patch 与 dsh.client（platform: web，注入设置页槽位）；
+pnpm verify 通过（21 个测试文件 / 122 tests），pnpm smoke:profile 通过。
+
+若扫描仍按子包路径，能否确认当前索引读取的是根清单还是 npm tarball？我这边可以配合补字段。
+```

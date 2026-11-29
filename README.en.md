@@ -27,6 +27,17 @@ Answers: which plugin is expensive at rest, is the compaction stack coherent, an
 
 > Token costs are character-based estimates, not billing amounts.
 
+**Use it when**: you run 10+ plugins and care about resting context cost; two plugins both claim to be the compaction backend; you just disabled a few plugins and want to know whether it actually saved anything.
+
+**Skip it when**: you only want per-request token cost (use `dsh-context`); a plugin is broken (use `dsh-plugin-health`); you want a 0–100 health score or a security audit (this project does neither).
+
+## Boundaries first
+
+- **Read-only scan**: no plugin code executed, no network, no patch edits.
+- **No automatic disabling**: a draft comes first; `confirm` is only a proposal marker, and host approval `allowed-once` is the real grant.
+- **Reversible**: a snapshot is written before apply; a negative result is labelled “worse after optimization” with one-click rollback.
+- **Local data**: only `$DSH_HOME/experience-optimizer/` (dir `0700`, files `0600`); no prompts or conversation stored.
+
 ## Install
 
 ```bash

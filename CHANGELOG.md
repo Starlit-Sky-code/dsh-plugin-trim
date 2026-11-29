@@ -11,9 +11,19 @@ All notable changes to this repository are documented here. Versions follow
   `updateBundle`, and the update card can download/apply directly. An opt-in
   checkbox remembers “auto-download and apply after check”; DSH still needs a
   restart to load the new code.
+- **Issue templates**: `.github/ISSUE_TEMPLATE/` now covers bug reports, feature
+  requests, and a dedicated **checkup report** form (real before/after token
+  deltas, with an explicit public-quote opt-in), plus a config that points at
+  the marketplace status doc. `CONTRIBUTING.md` now links the templates.
+- README 首屏新增「先看边界，再装」安全承诺摘要，以及「什么时候用它 / 什么时候不用它」
+  的决策块；英文 README 同步。
+- `docs/marketing.md` 增加“命名与定位（唯一口径）”：一个产品名、一句写死的 tagline、
+  一组成本审计关键词。
 
 ### Changed
 
+- npm 元数据对齐“插件成本审计”定位：`dsh-plugin-trim` 的 description 与 keywords
+  换成 token cost / plugin audit / context budget / compaction 语义。
 - The repository root now declares `dsh.bundle.patch` (pointing at
   `packages/plugin-trim/cordis.patch.yml`) and depends on `dsh-plugin-trim`, so
   root-manifest marketplace scanners can identify the alias bundle.
