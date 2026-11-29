@@ -4,7 +4,7 @@
     skip: '跳到主要内容', navWhy: '为什么', navHow: '怎么工作', navFeatures: '功能', navInstall: '安装', navFaq: '问答', navAbout: '关于', navCta: '安装',
     heroEyebrow: 'DSH · PLUGIN CHECKUP',
     heroLine1: '插件在偷偷', heroLine2: '吃上下文。', heroLine3: '现在，', heroLine4: '把它拖到光下。',
-    heroLede: 'DSH 插件体检把插件常驻成本、兼容性、压缩链路和能力面放进一次四维体检：先看结论，应用后还能实测省了多少。',
+    heroLede: 'dsh-plugin-trim 把插件常驻成本、兼容性、压缩链路和能力面放进一次四维体检：先看结论，应用后还能实测省了多少。',
     ctaInstall: '安装最新版', ctaHow: '看判断依据', copy: '复制',
     heroMicro: '一条命令安装 · 不改第三方插件源码',
     instrumentTop: 'TOPOLOGY / 14 NODES', instrumentLive: 'LIVE',
@@ -164,10 +164,10 @@
       lang.textContent = current === 'zh' ? 'EN' : '中文'
       lang.setAttribute('aria-label', current === 'zh' ? 'Switch to English' : '切换到中文')
     }
-    document.title = current === 'zh' ? 'DSH 插件体检 · Context Observatory' : 'DSH Plugin Checkup · Context Observatory'
+    document.title = current === 'zh' ? 'dsh-plugin-trim · 插件体检' : 'dsh-plugin-trim · Plugin Checkup'
     const desc = document.querySelector('meta[name="description"]')
     if (desc) desc.setAttribute('content', current === 'zh'
-      ? 'DSH 插件体检：先量插件常驻上下文，再按证据决定关不关。'
+      ? 'dsh-plugin-trim：先量插件常驻上下文，再按证据决定关不关。'
       : 'DSH Plugin Checkup: measure resident plugin context first, then decide with evidence.')
     try { localStorage.setItem(KEY, current) } catch {}
   }

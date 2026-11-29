@@ -4,7 +4,7 @@ Static, dependency-free promotional page for DSH Plugin Checkup.
 
 ## Live
 
-<https://starlit-sky-code.github.io/dsh-experience-optimizer/>
+<https://starlit-sky-code.github.io/dsh-plugin-trim/>
 
 Deployed by `.github/workflows/pages.yml` on every push to `promo-site` that
 changes `site/**`. GitHub Pages uses the GitHub Actions source; no `gh-pages`
