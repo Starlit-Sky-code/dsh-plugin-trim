@@ -15,7 +15,7 @@ npm i dsh-plugin-trim
 从 GitHub Release 安装（备用）：
 
 ```bash
-npm i "https://github.com/Starlit-Sky-code/dsh-plugin-trim/releases/download/v0.5.9/dsh-plugin-trim-0.5.9.tgz"
+npm i "https://github.com/Starlit-Sky-code/dsh-plugin-trim/releases/download/v0.5.10/dsh-plugin-trim-0.5.10.tgz"
 ```
 
 本地包：

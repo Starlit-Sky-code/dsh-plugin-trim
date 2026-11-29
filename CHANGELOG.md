@@ -3,6 +3,28 @@
 All notable changes to this repository are documented here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.5.10] - 2026-11-29
+
+### Changed
+
+- 仓库统一为 **dsh-plugin-trim**：GitHub 仓库改名，README、文档、市场索引、宣传站全部
+  换到新名字与新 URL；内部 API 前缀（/api/dsh-experience-optimizer）与数据目录
+  （$DSH_HOME/experience-optimizer）保持不变，已有安装与历史数据不受影响。
+- 工作流蓝图 `dsh-plugin-recipe` 拆到独立仓库
+  <https://github.com/Starlit-Sky-code/dsh-plugin-recipe>（冻结在 0.3.11）；主仓不再构建、
+  不再发布该包。
+- 发布历史合并：`v0.3.1`–`v0.5.9` 的 20 个 tag 与 Release 合并为本次 `v0.5.10`；
+  映射表见 [`docs/release-history.md`](docs/release-history.md)，npm 旧版本仍可安装。
+
+### Added
+
+- `pnpm verify` 增加 `scripts/verify-naming.mjs`：旧仓库名残留会让 CI 失败（历史文件除外）。
+- Release 工作流新增 tag 与包版本一致性检查，避免 tag/版本错位。
+
+### Fixed
+
+- 市场索引、README 与宣传站的安装链接在仓库改名后仍指向旧地址。
+
 ## [Unreleased]
 
 ### Removed

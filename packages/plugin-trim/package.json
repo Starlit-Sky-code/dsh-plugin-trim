@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-trim",
-  "version": "0.5.9",
+  "version": "0.5.10",
   "description": "Audit DSH plugin token cost and compatibility conflicts, then apply a reversible trim plan",
   "type": "module",
   "main": "dist/index.js",
