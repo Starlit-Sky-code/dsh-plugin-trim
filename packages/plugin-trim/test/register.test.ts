@@ -27,6 +27,7 @@ const config: Config = {
   compatReadWorkspace: true,
   compatStrictOfficialOverrides: false,
   compatCacheTtlMs: 0,
+  compatSuppress: [],
 }
 
 describe('plugin registration', () => {

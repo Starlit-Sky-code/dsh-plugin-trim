@@ -32,6 +32,7 @@ const config: Config = {
   compatReadWorkspace: true,
   compatStrictOfficialOverrides: false,
   compatCacheTtlMs: 0,
+  compatSuppress: [],
 }
 
 function task(partial: Partial<TaskProfile> = {}): TaskProfile {
