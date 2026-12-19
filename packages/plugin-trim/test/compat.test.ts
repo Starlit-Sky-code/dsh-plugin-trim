@@ -9,6 +9,7 @@ import {
   evaluateCompatibilityLocal,
 } from '../src/compat/runtime-check.ts'
 import { parsePatchText } from '../src/compat/patches.ts'
+import { collectLoaderGraph } from '../src/compat/loader-graph.ts'
 import { parsePackageKey, summarizeLockfile } from '../src/compat/lockfile.ts'
 
 const config: CompatConfigLike = {
@@ -409,5 +410,148 @@ describe('additional conflict rules', () => {
       }),
     )
     expect(findings.some((finding) => finding.code === 'PW_WORKSPACE_RULE_OVERLAP')).toBe(true)
+  })
+})
+
+describe('0.5.12 issue regressions', () => {
+  it('does not flag isolated service providers as duplicates (#1)', async () => {
+    const findings = await runPluginRules(
+      context({
+        loaderEntries: [
+          entry({ id: 'session-query-sqlite', moduleName: '@deepseek-ai/dsh-session-query-sqlite', provide: ['sessionQuery'] }),
+          entry({
+            id: 'optional-session-query-sqlite',
+            moduleName: '@deepseek-ai/dsh-session-query-sqlite',
+            provide: ['sessionQuery'],
+            isolate: { sessionQuery: 'id:optional-session-search' },
+          }),
+        ],
+      }),
+    )
+    expect(findings.some((finding) => finding.code === 'PP_SERVICE_DUPLICATE')).toBe(false)
+  })
+
+  it('still flags two providers inside the same isolated realm (#1)', async () => {
+    const realm = { sessionQuery: 'id:optional-session-search' }
+    const findings = await runPluginRules(
+      context({
+        loaderEntries: [
+          entry({ id: 'a', moduleName: 'plugin-a', provide: ['sessionQuery'], isolate: realm }),
+          entry({ id: 'b', moduleName: 'plugin-b', provide: ['sessionQuery'], isolate: realm }),
+        ],
+      }),
+    )
+    expect(findings.some((finding) => finding.code === 'PP_SERVICE_DUPLICATE')).toBe(true)
+  })
+
+  it('still flags two realms that share a named label (#1)', async () => {
+    const findings = await runPluginRules(
+      context({
+        loaderEntries: [
+          entry({ id: 'a', moduleName: 'plugin-a', provide: ['sessionQuery'], isolate: { sessionQuery: 'label:shared' } }),
+          entry({ id: 'b', moduleName: 'plugin-b', provide: ['sessionQuery'], isolate: { sessionQuery: 'label:shared' } }),
+        ],
+      }),
+    )
+    expect(findings.some((finding) => finding.code === 'PP_SERVICE_DUPLICATE')).toBe(true)
+  })
+
+  it('reads isolate declarations from loader ancestor groups (#1)', () => {
+    const group = {
+      id: 'optional-session-search',
+      options: { id: 'optional-session-search', isolate: { sessionQuery: true } },
+    }
+    const { entries } = collectLoaderGraph({
+      entries: () => [
+        {
+          id: 'child',
+          options: { id: 'child', name: '@deepseek-ai/dsh-session-query-sqlite' },
+          parent: group,
+          disabled: false,
+        },
+      ],
+    })
+    expect(entries[0]?.isolate?.sessionQuery).toBe('id:optional-session-search')
+  })
+
+  it('accepts peers that resolve from the profile even without a matching module row (#2)', async () => {
+    const findings = await runPluginRules(
+      context({
+        bundles: [bundle()],
+        peerResolver: () => true,
+        manifests: new Map([
+          [
+            'dsh-plugin-extra',
+            {
+              name: 'dsh-plugin-extra',
+              version: '1.0.0',
+              peerDependencies: { '@deepseek-ai/dsh-attachment': '^0.2.2-rc.5' },
+            },
+          ],
+        ]),
+      }),
+    )
+    expect(findings.some((finding) => finding.code === 'PP_MISSING_PEER_BUNDLE')).toBe(false)
+  })
+
+  it('still flags peers that neither resolve nor appear as modules (#2)', async () => {
+    const findings = await runPluginRules(
+      context({
+        bundles: [bundle()],
+        peerResolver: () => false,
+        manifests: new Map([
+          [
+            'dsh-plugin-extra',
+            {
+              name: 'dsh-plugin-extra',
+              version: '1.0.0',
+              peerDependencies: { '@deepseek-ai/dsh-attachment': '^0.2.2-rc.5' },
+            },
+          ],
+        ]),
+      }),
+    )
+    expect(findings.some((finding) => finding.code === 'PP_MISSING_PEER_BUNDLE')).toBe(true)
+  })
+
+  it('does not require Node resolution for pure client peers (#2)', async () => {
+    const findings = await runPluginRules(
+      context({
+        bundles: [bundle()],
+        peerResolver: () => false,
+        manifests: new Map([
+          [
+            'dsh-plugin-extra',
+            {
+              name: 'dsh-plugin-extra',
+              version: '1.0.0',
+              peerDependencies: { '@deepseek-ai/dsh-client-ui-settings': '^0.2.2-rc.5' },
+            },
+          ],
+        ]),
+      }),
+    )
+    expect(findings.some((finding) => finding.code === 'PP_MISSING_PEER_BUNDLE')).toBe(false)
+  })
+
+  it('drops acknowledged findings and records the count (#2)', async () => {
+    const ctx = context({
+      bundles: [bundle()],
+      peerResolver: () => false,
+      config: { ...config, compatSuppress: ['PP_MISSING_PEER_BUNDLE'] },
+      manifests: new Map([
+        [
+          'dsh-plugin-extra',
+          {
+            name: 'dsh-plugin-extra',
+            version: '1.0.0',
+            peerDependencies: { '@deepseek-ai/dsh-attachment': '^0.2.2-rc.5' },
+          },
+        ],
+      ]),
+    })
+    const findings = await runCompatibilityRules(ctx)
+    expect(findings.some((finding) => finding.code === 'PP_MISSING_PEER_BUNDLE')).toBe(false)
+    expect(ctx.diagnostics.some((line) => line.startsWith('acknowledged 1 finding'))).toBe(true)
   })
 })

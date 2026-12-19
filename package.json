@@ -1,10 +1,10 @@
 {
   "name": "dsh-plugin-trim-workspace",
-  "version": "0.5.11",
+  "version": "0.5.12",
   "private": true,
   "type": "module",
   "description": "dsh-plugin-trim: audit DSH plugin token cost and compatibility, then apply a reversible trim plan",
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "dsh": {
     "bundle": {
       "patch": "./packages/plugin-trim/cordis.patch.yml"
@@ -21,8 +21,6 @@
     "test": "vitest run",
     "verify": "pnpm build && node scripts/verify-packages.mjs && node scripts/verify-naming.mjs && vitest run",
     "smoke:profile": "node scripts/smoke-profile.mjs",
-    "report": "node scripts/acceptance-report.mjs",
-    "promo": "node scripts/make-promo.mjs",
     "market:index": "node scripts/build-market-index.mjs",
     "market:check": "node scripts/build-market-index.mjs --check",
     "naming:check": "node scripts/verify-naming.mjs"

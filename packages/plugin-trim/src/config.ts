@@ -48,6 +48,8 @@ export interface Config {
   compatStrictOfficialOverrides: boolean
   /** In-memory compatibility report cache TTL. */
   compatCacheTtlMs: number
+  /** Acknowledge known-good findings: `CODE` or `CODE:subject1:subject2`. */
+  compatSuppress: string[]
 }
 
 /** Defaults used when the loader starts the plugin without an explicit config. */
@@ -75,6 +77,7 @@ export const DEFAULT_CONFIG: Config = {
   compatReadWorkspace: true,
   compatStrictOfficialOverrides: false,
   compatCacheTtlMs: 30_000,
+  compatSuppress: [],
 }
 
 /** Merge a partial/undefined loader config over the defaults. */
@@ -107,4 +110,5 @@ export const Config: z<Config> = z.object({
   compatReadWorkspace: z.boolean().default(true),
   compatStrictOfficialOverrides: z.boolean().default(false),
   compatCacheTtlMs: z.natural().min(0).max(600_000).default(30_000),
+  compatSuppress: z.array(z.string()).default([]),
 })

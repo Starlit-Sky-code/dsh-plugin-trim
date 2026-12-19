@@ -3,6 +3,20 @@
 All notable changes to this repository are documented here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+## [0.5.12] - 2026-12-19
+
+### Changed
+
+- 许可证改回 **MIT**（0.3.0–0.5.11 为 AGPL-3.0-only）；LICENSE、包字段、README 与“关于”页同步。
+- 公开仓库精简：删除 AGENTS.md、推广语料、发布报告与示例；README 重写为安装、三步使用与边界。
+
+### Fixed
+
+- `PP_SERVICE_DUPLICATE` 不再把 `isolate` 分组 / 命名域里的 provider 误报为重复；同域内仍报。
+- `PP_MISSING_PEER_BUNDLE` 先尝试从 profile 与宿主安装目录解析 peer，跳过纯客户端 peer；新增配置 `compatSuppress`（`CODE` 或 `CODE:subject1:subject2`）用于确认已知误报。
+
 ## [0.5.11] - 2026-11-29
 
 > 0.5.10 曾被 npm registry 预留并短暂发布（发布过程反复返回 409），随后以 0.5.11 重新发布；
@@ -50,8 +64,6 @@ All notable changes to this repository are documented here. Versions follow
 
 - 主仓删除 `packages/plugin-recipe`、`examples/recipe.patch.yml`、release 工作流中的
   recipe 产物，以及 `SMOKE_RECIPE`/`PUBLISH_RECIPE` 分支。
-
-## [Unreleased]
 
 ## [0.5.9] - 2026-11-22
 

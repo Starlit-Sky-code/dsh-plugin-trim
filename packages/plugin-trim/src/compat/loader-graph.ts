@@ -89,7 +89,40 @@ function findInventoryEntry(
   )
 }
 
+/**
+ * Build service → realm keys from the entry and its ancestor groups.
+ * `isolate: { service: true }` gives a private realm owned by that node;
+ * `isolate: { service: 'label' }` shares one realm between matching labels.
+ */
+function isolationOf(entry: LoaderEntryLike): Record<string, string> | undefined {
+  const chain: Array<{ id?: string; options?: { id?: string; isolate?: unknown } }> = []
+  let node: LoaderEntryLike | LoaderEntryLike['parent'] | undefined = entry
+  while (node !== undefined && chain.length < 24) {
+    chain.push(node as { id?: string; options?: { id?: string; isolate?: unknown } })
+    node = (node as { parent?: LoaderEntryLike['parent'] }).parent
+  }
+  const realms: Record<string, string> = {}
+  // Walk root → leaf so the key is stable regardless of registration order.
+  for (let index = chain.length - 1; index >= 0; index -= 1) {
+    const current = chain[index]!
+    const isolate = current.options?.isolate
+    if (!isRecord(isolate)) continue
+    const nodeId = String(current.id ?? current.options?.id ?? 'node')
+    for (const [service, value] of Object.entries(isolate)) {
+      const anchor = value === true
+        ? `id:${nodeId}`
+        : typeof value === 'string'
+          ? `label:${value}`
+          : undefined
+      if (anchor === undefined) continue
+      realms[service] = realms[service] === undefined ? anchor : `${realms[service]}>${anchor}`
+    }
+  }
+  return Object.keys(realms).length === 0 ? undefined : realms
+}
+
 function snapshotFromEntry(
+
   entry: LoaderEntryLike,
   maps: InventoryMaps,
 ): LoaderEntrySnapshot {
@@ -126,6 +159,7 @@ function snapshotFromEntry(
       typeof entry.options.config.name === 'string'
         ? entry.options.config.name
         : undefined,
+    isolate: isolationOf(entry),
   }
 }
 

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Shared types, local storage, audit, and text helpers for dsh-plugin-trim",
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {

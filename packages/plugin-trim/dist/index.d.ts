@@ -48,6 +48,8 @@ export interface Config {
   compatStrictOfficialOverrides: boolean;
   /** In-memory compatibility report cache TTL. */
   compatCacheTtlMs: number;
+  /** Acknowledge known-good findings: `CODE` or `CODE:subject1:subject2`. */
+  compatSuppress: string[];
 }
 /** Schemastery configuration for the trim plugin. */
 export declare const Config: z<Config>;
@@ -408,6 +410,15 @@ interface PluginInventorySnapshotLike {
   }>;
 }
 /** Minimal structural view of one loader entry. */
+/** One loader ancestor (group) node; the loader's Entry tree. */
+interface LoaderParentLike {
+  id?: string;
+  options?: {
+    id?: string;
+    isolate?: unknown;
+  };
+  parent?: LoaderParentLike;
+}
 interface LoaderEntryLike {
   id: string;
   options: {
@@ -417,8 +428,11 @@ interface LoaderEntryLike {
     group?: boolean | null;
     disabled?: boolean | null;
     inject?: unknown;
+    isolate?: unknown;
   };
   disabled: boolean;
+  /** Owning group entry; carries the ancestor `isolate` declarations. */
+  parent?: LoaderParentLike;
   fiber?: {
     state?: number;
     inject?: Record<string, unknown>;
@@ -476,6 +490,12 @@ interface LoaderEntrySnapshot {
   source: 'loader' | 'preset' | 'mcp';
   presetId?: string;
   mcpServerName?: string;
+  /**
+   * Service → isolation realm key. Built from `isolate` declarations on the
+   * entry and its ancestor groups: `true` scopes a private realm to that node,
+   * a string label shares one realm across nodes. Absent when nothing isolates.
+   */
+  isolate?: Record<string, string>;
 }
 /** One parsed patch-layer row. */
 interface PatchLayerRow {
@@ -529,6 +549,11 @@ interface CompatConfigLike {
   compatStrictOfficialOverrides: boolean;
   compatCacheTtlMs: number;
   toolOwners: Record<string, string>;
+  /**
+   * Acknowledge known-good findings: `CODE` or `CODE:subject1:subject2`.
+   * Matched findings are dropped and the count is recorded in diagnostics.
+   */
+  compatSuppress?: string[];
 }
 /** Everything the compatibility rules need. */
 interface CompatContext {
@@ -554,6 +579,8 @@ interface CompatContext {
   workspace: WorkspaceRaw;
   prompt?: PromptAssemblyLike;
   diagnostics: string[];
+  /** Override peer resolution (tests / host injection); defaults to resolving from the profile. */
+  peerResolver?: (peer: string) => boolean;
 }
 /** Result of one analysis plus the report. */
 interface CompatAnalysisResult {
@@ -722,4 +749,4 @@ export declare const name = "dsh-plugin-trim";
 export declare const inject: string[];
 /** Register trim tools and the local usage observer. */
 export declare function apply(ctx: Context, config?: Partial<Config>): void;
-export type { BundleInfoLike, ChangeResultLike, CompatAnalysisResult, CompatConfigLike, CompatContext, CompatRuntimeInfo, Config as TrimConfig, JsSentinel, LoaderEntryLike, LoaderEntrySnapshot, LoaderLike, LockfileSummary, PatchLayerRow, PluginForm, PluginInfoLike, PluginInventoryLike, PluginInventorySnapshotLike, PluginManagerLike, PluginManifest, PluginUpdateResultLike, ProfileRaw, PromptAdapterLike, PromptAssemblyLike, WorkspaceRaw };
+export type { BundleInfoLike, ChangeResultLike, CompatAnalysisResult, CompatConfigLike, CompatContext, CompatRuntimeInfo, Config as TrimConfig, JsSentinel, LoaderEntryLike, LoaderEntrySnapshot, LoaderLike, LoaderParentLike, LockfileSummary, PatchLayerRow, PluginForm, PluginInfoLike, PluginInventoryLike, PluginInventorySnapshotLike, PluginManagerLike, PluginManifest, PluginUpdateResultLike, ProfileRaw, PromptAdapterLike, PromptAssemblyLike, WorkspaceRaw };

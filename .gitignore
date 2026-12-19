@@ -4,13 +4,8 @@ coverage/
 *.log
 .DS_Store
 .tmp/
+.agents/
 
 # Commit built plugin bundles so git-source installs work without a build step.
 !packages/plugin-trim/dist/
 !packages/plugin-trim/dist/**
-
-# 本地宣传物料 / 工作树：不进仓库，也不进 npm 包
-promo/
-.agents/
-
-dsh-promo/

@@ -34,7 +34,7 @@
 
 | code | 级别 | 证据 | 修复 |
 |---|---|---|---|
-| `PP_SERVICE_DUPLICATE` | error | 同一作用域两个 active fiber 提供同名服务 | 禁用其一 |
+| `PP_SERVICE_DUPLICATE` | error | 同一作用域、同一隔离域内两个 active fiber 提供同名服务；`isolate` 分组/命名域内的 provider 不互算 | 禁用其一 |
 | `PP_SERVICE_MISSING` | warn/error | inject 的服务无 provider，fiber pending/failed | 启用 provider 或禁用 consumer |
 | `PP_SERVICE_CYCLE` | warn | provide/inject 图成环（启发式，长度 ≤5） | 调整顺序/禁用 |
 | `PP_ROW_DUPLICATE` | error | 两个 enabled bundle 声明同一 row id | 禁用其一 |
@@ -50,7 +50,7 @@
 | `PP_COMPACTION_THRESHOLD_CONFLICT` | warn | ≥2 个活跃组件显式配置不同阈值 | 保留一个阈值控制面或对齐取值 |
 | `PP_COMPACTION_THRESHOLD_OUT_OF_RANGE` | warn | 显式阈值 <0.2 或 >0.95 | 调整到安全区间 |
 | `PP_COMPACTION_PRUNE_WITHOUT_BACKEND` | info | 有裁剪器但无后端 | 需要自动摘要时挂载后端 |
-| `PP_MISSING_PEER_BUNDLE` | warn | 第三方 bundle 的 DSH peer 不在 profile | 安装/选中 peer |
+| `PP_MISSING_PEER_BUNDLE` | warn | 第三方 bundle 的 DSH peer 既不在 profile、模块行里，也无法从 profile/宿主解析 | 安装/选中 peer，或用 `compatSuppress` 确认 |
 
 ### Profile / 工作区
 
@@ -88,7 +88,9 @@
 - 工具名冲突的可靠来源是运行时 diagnostic；静态规则不猜测。
 - `!!js` 只解析为 `{ __js: source }`，不执行、不比较环境值。
 - 多 profile 比较只读文件，不启动其他 profile；manifest 解析失败只记 info。
-- 工作区只检查 `AGENTS.md`/`CLAUDE.md` 链，不扫描整个项目。
+- 服务重复按 `(作用域, 隔离域)` 分桶：分组上的 `isolate: { service: true }` 或命名 `label` 会形成独立域，不同域的 provider 不视为冲突（同域内仍报）。
+- DSH peer 先尝试从 profile、工作区或宿主安装目录解析；宿主把实现拆成 `-local`/`-registry` 模块名时不会误报。纯客户端 peer（`@deepseek-ai/dsh-client-*`）不要求 Node 解析。
+- 已知误报可用配置 `compatSuppress` 确认：写 `CODE` 或 `CODE:subject1:subject2`；命中项不进入报告，诊断里会记录 acknowledged 数量。
 
 ## 如何阅读矩阵
 

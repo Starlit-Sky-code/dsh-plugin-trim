@@ -36,7 +36,7 @@ window.__ModuleLoader__.load({
       qqLink: '',
       donate: [],
     }
-    const COPYRIGHT = 'Copyright © 2026 Starlit Sky · AGPL-3.0-only'
+    const COPYRIGHT = 'Copyright © 2026 Starlit Sky · MIT'
     const TABS = [
       { id: 'trim', zh: '插件体检', en: 'Plugin checkup', icon: 'gauge' },
       { id: 'recipe', zh: '工作流配方', en: 'Workflow recipe', icon: 'recipe' },
@@ -1295,7 +1295,7 @@ window.__ModuleLoader__.load({
         h('circle', { cx: '1010', cy: '150', r: '34', fill: '#0c1728', stroke: '#fbbf24', strokeWidth: 1.5 }),
         h('path', { d: 'M1010 127 L1028 136 L1028 154 C1028 168 1019 177 1010 181 C1001 177 992 168 992 154 L992 136 Z', fill: 'none', stroke: '#fbbf24', strokeWidth: 1.8 }),
         h('path', { d: 'M1002 151 L1008 157 L1019 144', fill: 'none', stroke: '#fbbf24', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }),
-        h('text', { x: '64', y: '72', fill: '#5eead4', fontFamily: 'ui-monospace, monospace', fontSize: '13', letterSpacing: '2.4' }, 'DSH PLUGIN SUITE · AGPL-3.0'),
+        h('text', { x: '64', y: '72', fill: '#5eead4', fontFamily: 'ui-monospace, monospace', fontSize: '13', letterSpacing: '2.4' }, 'dsh-plugin-trim'),
         h('text', { x: '62', y: '142', fill: '#f2f7ff', fontFamily: 'Noto Sans SC, sans-serif', fontSize: '44', fontWeight: '700' }, tr('DSH 插件体检', 'DSH Plugin Checkup')),
         h('text', { x: '64', y: '184', fill: '#c3d3e8', fontFamily: 'Noto Sans SC, sans-serif', fontSize: '20' }, tr('先体检，再决定关什么。', 'Measure first. Then decide what to close.')),
         h('g', { transform: 'translate(64 220)' },
@@ -2566,7 +2566,7 @@ window.__ModuleLoader__.load({
                 { className: 'eo-about-card' },
                 h('div', { className: 'eo-inline', style: { marginBottom: '8px' } }, h(Icon, { name: 'shield', size: 24 }), h('strong', null, 'DSH Plugin Checkup')),
                 h('p', null, tr('先体检，再决定关什么。', 'Measure first. Then decide what to close.')),
-                h('p', null, tr('版本：', 'Version: ') + (overview?.version || '—') + ' · AGPL-3.0-only'),
+                h('p', null, tr('版本：', 'Version: ') + (overview?.version || '—') + ' · MIT'),
                 h('p', null, tr('作者：Starlit Sky', 'Author: Starlit Sky')),
               ),
               h(
@@ -2635,7 +2635,7 @@ window.__ModuleLoader__.load({
               h('li', null, tr('不执行 !!js、不 import 未加载插件、不联网分析。', 'No !!js execution, no importing unloaded plugins, no network analysis.')),
               h('li', null, tr('应用前写入还原点；恢复同样需要安全确认。', 'A restore point is written before apply; rollback also needs host approval.')),
               h('li', null, tr('定时/触发插件、已有调用记录、无使用账本项不会自动建议关闭。', 'Scheduled/trigger plugins, used plugins, and items without a ledger never become automatic close candidates.')),
-              h('li', null, tr('Copyright © 2026 Starlit Sky · AGPL-3.0-only', 'Copyright © 2026 Starlit Sky · AGPL-3.0-only')),
+              h('li', null, tr('Copyright © 2026 Starlit Sky · MIT', 'Copyright © 2026 Starlit Sky · MIT')),
             ),
           ),
         )

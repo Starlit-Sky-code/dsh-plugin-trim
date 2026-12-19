@@ -34,7 +34,8 @@ const DEFAULT_CONFIG = {
 	compatReadLockfile: true,
 	compatReadWorkspace: true,
 	compatStrictOfficialOverrides: false,
-	compatCacheTtlMs: 3e4
+	compatCacheTtlMs: 3e4,
+	compatSuppress: []
 };
 /** Merge a partial/undefined loader config over the defaults. */
 function normalizeConfig(config) {
@@ -67,7 +68,8 @@ const Config = z.object({
 	compatReadLockfile: z.boolean().default(true),
 	compatReadWorkspace: z.boolean().default(true),
 	compatStrictOfficialOverrides: z.boolean().default(false),
-	compatCacheTtlMs: z.natural().min(0).max(6e5).default(3e4)
+	compatCacheTtlMs: z.natural().min(0).max(6e5).default(3e4),
+	compatSuppress: z.array(z.string()).default([])
 });
 // ../shared-meta/src/ids.ts
 /** Create a sortable, readable id such as `trim-20261108-091500-ab12cd34`. */
@@ -458,6 +460,32 @@ function findInventoryEntry(entry, maps) {
 	const id = entry.id;
 	return maps.byEntryId.get(id) ?? maps.byEntryId.get(`include:${id}`) ?? maps.byModule.get(entry.options.name);
 }
+/**
+* Build service → realm keys from the entry and its ancestor groups.
+* `isolate: { service: true }` gives a private realm owned by that node;
+* `isolate: { service: 'label' }` shares one realm between matching labels.
+*/
+function isolationOf(entry) {
+	const chain = [];
+	let node = entry;
+	while (node !== void 0 && chain.length < 24) {
+		chain.push(node);
+		node = node.parent;
+	}
+	const realms = {};
+	for (let index = chain.length - 1; index >= 0; index -= 1) {
+		const current = chain[index];
+		const isolate = current.options?.isolate;
+		if (!isRecord(isolate)) continue;
+		const nodeId = String(current.id ?? current.options?.id ?? "node");
+		for (const [service, value] of Object.entries(isolate)) {
+			const anchor = value === true ? `id:${nodeId}` : typeof value === "string" ? `label:${value}` : void 0;
+			if (anchor === void 0) continue;
+			realms[service] = realms[service] === void 0 ? anchor : `${realms[service]}>${anchor}`;
+		}
+	}
+	return Object.keys(realms).length === 0 ? void 0 : realms;
+}
 function snapshotFromEntry(entry, maps) {
 	const inventory = findInventoryEntry(entry, maps);
 	const exports = readModuleExports(entry.moduleNamespace);
@@ -481,7 +509,8 @@ function snapshotFromEntry(entry, maps) {
 		inject,
 		config: entry.options.config,
 		source: entry.options.name === "@deepseek-ai/dsh-mcp-client" ? "mcp" : "loader",
-		mcpServerName: entry.options.name === "@deepseek-ai/dsh-mcp-client" && isRecord(entry.options.config) && typeof entry.options.config.name === "string" ? entry.options.config.name : void 0
+		mcpServerName: entry.options.name === "@deepseek-ai/dsh-mcp-client" && isRecord(entry.options.config) && typeof entry.options.config.name === "string" ? entry.options.config.name : void 0,
+		isolate: isolationOf(entry)
 	};
 }
 function flattenPresetRows(rows, presetId, depth, out) {
@@ -1628,10 +1657,11 @@ async function runPluginRules(context) {
 	for (const [service, list] of providers) {
 		const byScope = /* @__PURE__ */ new Map();
 		for (const entry of list) {
-			const scope = scopeOf(entry);
-			const scoped = byScope.get(scope) ?? [];
+			const realm = entry.isolate?.[service] ?? "";
+			const key = realm === "" ? scopeOf(entry) : `${scopeOf(entry)} @ ${realm}`;
+			const scoped = byScope.get(key) ?? [];
 			scoped.push(entry);
-			byScope.set(scope, scoped);
+			byScope.set(key, scoped);
 		}
 		for (const [scope, scoped] of byScope) {
 			if (scoped.length <= 1) continue;
@@ -1843,6 +1873,7 @@ async function runPluginRules(context) {
 		...context.entriesInfo.map((entry) => rootPackageName(entry.moduleName)),
 		...context.manifests.keys()
 	]);
+	const resolvePeer = context.peerResolver ?? createPeerResolver(context);
 	for (const bundle of enabledBundles) {
 		if (bundle.availability !== "profile") continue;
 		const manifest = context.manifests.get(rootPackageName(bundle.name));
@@ -1855,6 +1886,8 @@ async function runPluginRules(context) {
 			if (!peer.startsWith("@deepseek-ai/dsh-")) continue;
 			if (bundleNames.has(peer)) continue;
 			if (knownModules.has(peer)) continue;
+			if (peer.startsWith("@deepseek-ai/dsh-client-")) continue;
+			if (resolvePeer(peer)) continue;
 			findings.push(makeFinding({
 				domain: "plugin-plugin",
 				code: "PP_MISSING_PEER_BUNDLE",
@@ -2029,6 +2062,24 @@ function hasConflictingNumbersOrNegation(texts) {
 		if (negations.test(first) !== negations.test(text)) return true;
 	}
 	return false;
+}
+/** Resolve peer packages from the profile, the cwd, and the running host. */
+function createPeerResolver(context) {
+	const roots = /* @__PURE__ */ new Set([
+		context.profile.dir,
+		join(context.profile.dir, "node_modules"),
+		context.workspace.cwd,
+		process.cwd()
+	]);
+	const argvBase = process.argv[1];
+	if (argvBase !== void 0 && argvBase.length > 0) roots.add(dirname(argvBase));
+	return (peer) => {
+		for (const root of roots) try {
+			createRequire(join(root, "package.json")).resolve(`${peer}/package.json`);
+			return true;
+		} catch {}
+		return false;
+	};
 }
 // src/compat/rules-profile.ts
 /** Profile/workspace consistency rules. */
@@ -2541,12 +2592,36 @@ async function runCompatibilityRules(context) {
 		runProfileRules(context)
 	]);
 	const compaction = inspectCompactionStack(context);
-	return sortFindings(dedupeFindings([
+	const suppressed = suppressFindings(dedupeFindings([
 		...runtime,
 		...plugin,
 		...profile,
 		...compaction.findings
-	]));
+	]), context.config.compatSuppress ?? []);
+	if (suppressed.count > 0) context.diagnostics.push(`acknowledged ${suppressed.count} finding(s) via compatSuppress`);
+	return sortFindings(suppressed.findings);
+}
+/** Drop findings acknowledged in config: `CODE` or `CODE:subject1:subject2`. */
+function suppressFindings(findings, entries) {
+	if (entries.length === 0) return {
+		findings: [...findings],
+		count: 0
+	};
+	const keys = new Set(entries.map((entry) => entry.trim()).filter((entry) => entry.length > 0));
+	const kept = [];
+	let count = 0;
+	for (const finding of findings) {
+		const exact = `${finding.code}:${finding.subjects.join(":")}`;
+		if (keys.has(finding.code) || keys.has(exact)) {
+			count += 1;
+			continue;
+		}
+		kept.push(finding);
+	}
+	return {
+		findings: kept,
+		count
+	};
 }
 /** Build the serializable report. */
 function buildReport(context, findings, options) {

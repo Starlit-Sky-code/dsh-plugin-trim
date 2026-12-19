@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-trim",
-  "version": "0.5.11",
+  "version": "0.5.12",
   "description": "Audit DSH plugin token cost and compatibility conflicts, then apply a reversible trim plan",
   "type": "module",
   "main": "dist/index.js",
@@ -31,7 +31,7 @@
     "compatibility",
     "compaction"
   ],
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "icon": "./icon.png",
   "engines": {
     "node": ">=20",

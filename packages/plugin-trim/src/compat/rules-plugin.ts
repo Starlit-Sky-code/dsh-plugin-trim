@@ -11,6 +11,8 @@ import { makeFinding } from './finding.ts'
 import { findConfigConflicts } from './patches.ts'
 import { duplicateVersions } from './lockfile.ts'
 import { manifestPeers, rootPackageName } from './manifests.ts'
+import { createRequire } from 'node:module'
+import { dirname, join } from 'node:path'
 
 const CORE_SERVICES = new Set([
   'tools',
@@ -70,10 +72,13 @@ export async function runPluginRules(context: CompatContext): Promise<CompatFind
   for (const [service, list] of providers) {
     const byScope = new Map<string, LoaderEntrySnapshot[]>()
     for (const entry of list) {
-      const scope = scopeOf(entry)
-      const scoped = byScope.get(scope) ?? []
+      // A service isolated by a group (or by a named realm) never shares a cell
+      // with a provider outside that realm.
+      const realm = entry.isolate?.[service] ?? ''
+      const key = realm === '' ? scopeOf(entry) : `${scopeOf(entry)} @ ${realm}`
+      const scoped = byScope.get(key) ?? []
       scoped.push(entry)
-      byScope.set(scope, scoped)
+      byScope.set(key, scoped)
     }
     for (const [scope, scoped] of byScope) {
       if (scoped.length <= 1) continue
@@ -353,6 +358,7 @@ export async function runPluginRules(context: CompatContext): Promise<CompatFind
     ...context.entriesInfo.map((entry) => rootPackageName(entry.moduleName)),
     ...context.manifests.keys(),
   ])
+  const resolvePeer = context.peerResolver ?? createPeerResolver(context)
   for (const bundle of enabledBundles) {
     if (bundle.availability !== 'profile') continue
     const manifest = context.manifests.get(rootPackageName(bundle.name))
@@ -365,6 +371,11 @@ export async function runPluginRules(context: CompatContext): Promise<CompatFind
       if (!peer.startsWith('@deepseek-ai/dsh-')) continue
       if (bundleNames.has(peer)) continue
       if (knownModules.has(peer)) continue
+      // Pure client packages are injected in the browser, never resolved by Node.
+      if (peer.startsWith('@deepseek-ai/dsh-client-')) continue
+      // Host cores split into -local / -registry implementation modules, but the
+      // peer package still resolves from the profile or the host installation.
+      if (resolvePeer(peer)) continue
       findings.push(
         makeFinding({
           domain: 'plugin-plugin',
@@ -578,4 +589,27 @@ function hasConflictingNumbersOrNegation(texts: readonly string[]): boolean {
     if (negations.test(first) !== negations.test(text)) return true
   }
   return false
+}
+
+/** Resolve peer packages from the profile, the cwd, and the running host. */
+function createPeerResolver(context: CompatContext): (peer: string) => boolean {
+  const roots = new Set<string>([
+    context.profile.dir,
+    join(context.profile.dir, 'node_modules'),
+    context.workspace.cwd,
+    process.cwd(),
+  ])
+  const argvBase = process.argv[1]
+  if (argvBase !== undefined && argvBase.length > 0) roots.add(dirname(argvBase))
+  return (peer: string) => {
+    for (const root of roots) {
+      try {
+        createRequire(join(root, 'package.json')).resolve(`${peer}/package.json`)
+        return true
+      } catch {
+        // Try the next root.
+      }
+    }
+    return false
+  }
 }

@@ -10,7 +10,7 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 
-const allowlist = new Set(['CHANGELOG.md', 'docs/release-history.md'])
+const allowlist = new Set(['CHANGELOG.md'])
 const skip = /\.(png|jpe?g|gif|webp|ico|woff2?|tgz|zip)$/i
 const patterns = [
   /Starlit-Sky-code\/dsh-experience-optimizer/,

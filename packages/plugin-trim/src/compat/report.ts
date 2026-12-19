@@ -30,7 +30,32 @@ export async function runCompatibilityRules(
     runProfileRules(context),
   ])
   const compaction = inspectCompactionStack(context)
-  return sortFindings(dedupeFindings([...runtime, ...plugin, ...profile, ...compaction.findings]))
+  const merged = dedupeFindings([...runtime, ...plugin, ...profile, ...compaction.findings])
+  const suppressed = suppressFindings(merged, context.config.compatSuppress ?? [])
+  if (suppressed.count > 0) {
+    context.diagnostics.push(`acknowledged ${suppressed.count} finding(s) via compatSuppress`)
+  }
+  return sortFindings(suppressed.findings)
+}
+
+/** Drop findings acknowledged in config: `CODE` or `CODE:subject1:subject2`. */
+function suppressFindings(
+  findings: readonly CompatFinding[],
+  entries: readonly string[],
+): { findings: CompatFinding[]; count: number } {
+  if (entries.length === 0) return { findings: [...findings], count: 0 }
+  const keys = new Set(entries.map((entry) => entry.trim()).filter((entry) => entry.length > 0))
+  const kept: CompatFinding[] = []
+  let count = 0
+  for (const finding of findings) {
+    const exact = `${finding.code}:${finding.subjects.join(':')}`
+    if (keys.has(finding.code) || keys.has(exact)) {
+      count += 1
+      continue
+    }
+    kept.push(finding)
+  }
+  return { findings: kept, count }
 }
 
 /** Build the serializable report. */
