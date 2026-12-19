@@ -59,7 +59,7 @@
     "plugin-suite"
   ],
   "dependencies": {
-    "dsh-plugin-trim": "^0.5.11"
+    "dsh-plugin-trim": "^0.5.12"
   },
   "files": [
     "packages/plugin-trim/cordis.patch.yml",
