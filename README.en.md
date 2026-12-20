@@ -12,6 +12,19 @@ npm i dsh-plugin-trim
 
 Open **Settings → Plugin checkup** after installing. If it does not appear, reload DSH and confirm the dependency is installed in the current workspace.
 
+## Finding it inside DSH
+
+DSH ships no central plugin store; the official **Discover** tab reads only index sources you add.
+
+- After install, use **Settings → Plugin checkup** directly.
+- To see it under **Plugins → Discover**: turn on **Custom plugin indexes** under **Plugins → Experimental plugins**, then add a source in **Discover → Add index source**:
+
+```text
+https://raw.githubusercontent.com/Starlit-Sky-code/dsh-plugin-trim/main/marketplace/index.json
+```
+
+The community index awesome-dsh-plugin also lists this repository.
+
 ## Three steps
 
 1. **Checkup**: four-check verdict (load / compatibility / context / compaction stack), each with evidence one click away.

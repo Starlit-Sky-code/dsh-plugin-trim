@@ -12,6 +12,19 @@ npm i dsh-plugin-trim
 
 装完打开 **设置 → 插件体检**。若入口没有出现，重启 DSH 并确认当前工作区已安装该依赖。
 
+## 在 DSH 里找到它
+
+DSH 不内置中央插件商店；官方的 **发现** 标签只读用户自己添加的索引源。
+
+- 装完直接在 **设置 → 插件体检** 使用。
+- 想在 **插件 → 发现** 里看到它：先在 **插件 → 实验性插件** 打开 **自定义插件索引**，再到 **发现 → 添加索引源** 填：
+
+```text
+https://raw.githubusercontent.com/Starlit-Sky-code/dsh-plugin-trim/main/marketplace/index.json
+```
+
+社区索引 awesome-dsh-plugin 也已收录本仓库。
+
 ## 三步用起来
 
 1. **体检**：四维结论（加载 / 兼容 / 上下文 / 压缩链路），每项可点开看证据。
